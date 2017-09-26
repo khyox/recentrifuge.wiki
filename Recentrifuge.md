@@ -1,4 +1,3 @@
-# Recentrifuge
 **Robust comparative analysis and contamination removal for metagenomic data**
 
 BioRxiv (2017) doi: https://doi.org/10.1101/190934
