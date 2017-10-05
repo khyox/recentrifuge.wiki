@@ -1,5 +1,4 @@
-If you find the code useful and use it in your research, please consider to cite the pre-print. Thanks!
+If you use Recentrifuge in your research, please consider to cite the pre-print. Thanks!
 
-**Robust comparative analysis and contamination removal for metagenomic data**
-
+**Recentrifuge: Robust comparative analysis and contamination removal for metagenomic data**
 BioRxiv (2017) doi: https://doi.org/10.1101/190934
