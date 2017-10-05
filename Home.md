@@ -1,9 +1,3 @@
-**Robust comparative analysis and contamination removal for metagenomic data**
-
-BioRxiv (2017) doi: https://doi.org/10.1101/190934
-
-***
-
 Welcome to the Recentrifuge wiki! 
 
 ## Installation
@@ -82,10 +76,3 @@ the command would be:
 ```
 ~/recentrifuge/recentrifuge.py -n /my/tax/dir -c -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
 ``` 
-***
-
-Sorry, documentation in preparation. Expect this page to change often to accommodate new material.
-
-***
-
-If you find the code useful and use it in your research, please consider to cite the pre-print (https://doi.org/10.1101/190934). Thanks!
