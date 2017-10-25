@@ -1,5 +1,5 @@
 ## Overview
-* Requirements: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge, with the exception of BioPython for the LMAT support.
+* Requirements: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge, with the exception of BioPython for LMAT support.
 * Getting the code: just clone the repo.
 * Getting the databases: in the cloning dir, execute `retaxdump.py`. It will download and unzip the required local databases from NCBI servers under the subdirectory `taxdump`.
 
