@@ -5,7 +5,7 @@ Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to
 ``` 
 
 ## Details
-The layout of the Recentrifuge command is:
+The layout of the `recentrifuge` command is:
 ```
 usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE) [-v] [-n PATH] [-m INT]
                        [-k] [-o FILE] [-i TAXID] [-x TAXID] [-s SCORING]
@@ -14,7 +14,6 @@ usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE) [-v] [-n PATH] [-m INT]
 with the following optional arguments:
 
 ```
-optional arguments:
   -h, --help            show this help message and exit
   -V, --version         show program's version number and exit
   -f FILE, --file FILE  Centrifuge output files (multiple -f is available to
