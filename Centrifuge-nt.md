@@ -54,8 +54,11 @@ As an alternative to generate your own database, you can download the last versi
 * Contents: The files uncompressed are `nt.1.cf`, `nt.2.cf` and `nt.3.cf`, with a total size of about 90 GiB.
 * The md5 file: [DOWNLOAD nt.cf.7z.md5 FILE](http://som1.ific.uv.es/nt/nt.cf.7z.md5)
 
-After downloading both files, you can check the MD5 checksum with the command 
+After downloading both files, you could check the MD5 checksum with the command: 
 ```
 md5sum -c nt.cf.7z.md5
 ```
- 
+You can extract the contents just with:
+```
+7z e nt.cf.7z
+```
