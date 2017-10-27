@@ -2,7 +2,7 @@
 
 The Centrifuge nt database is the NCBI nt database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
 
-In this page you will find the instructions to generate your own updated version of such database. For further details about the NCBI nt database, please consult the NCBI nt database section in this page. If you prefer to download my version of the database, please jump to the download section.
+In this page you will find the instructions to generate your own updated version of such database. For further details about the NCBI nt database, please consult the NCBI nt database section in this page. If you prefer to download my version of the database, please jump to the [[download section|Centrifuge-nt#Download]].
 
 ## Instructions
 
@@ -45,3 +45,13 @@ That is the time of the last step. In our case (using 32 cores) it took 17:16:47
 nohup centrifuge-build -p 32 --bmax 1342177280 --conversion-table acc2tax.map --taxonomy-tree taxonomy/nodes.dmp --name-table taxonomy/names.dmp nt.fa nt &
 ```
 And `tail -f nohup.out` to safely follow the progress.
+
+## Download
+
+As an alternative to generate your own database, you can download the last version that I have generated:
+* Version: NCBI nt database downloaded in August 2017.
+* 7z ultra-compressed file (58.2 Gb): [DOWNLOAD nt.cf.7z FILE](http://som1.ific.uv.es/nt/nt.cf.7z)
+* Contents: The files uncompressed are `nt.1.cf`, `nt.2.cf` and `nt.3.cf`, with a total size of about 90 GiB.
+* The md5 file: [DOWNLOAD nt.cf.7z.md5 FILE](http://som1.ific.uv.es/nt/nt.cf.7z.md5)
+
+After downloading both files, you can check the MD5 checksum with the command `md5sum -c nt.cf.7z.md5`. 
