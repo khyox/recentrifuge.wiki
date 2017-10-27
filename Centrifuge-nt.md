@@ -56,5 +56,6 @@ As an alternative to generate your own database, you can download the last versi
 
 After downloading both files, you can check the MD5 checksum with the command 
 ```
-md5sum -c nt.cf.7z.md5```
+md5sum -c nt.cf.7z.md5
+```
  
