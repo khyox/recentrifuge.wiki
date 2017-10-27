@@ -1,14 +1,14 @@
 ## Overview
 
-The Centrifuge nt database is the NCBI nt database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
+The Centrifuge **nt** database is the NCBI **nt** database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
 
-In this page you will find the instructions to generate your own updated version of such database. For further details about the NCBI nt database, please consult the NCBI nt database section in this page. If you prefer to download my version of the database, please jump to the [[download section|Centrifuge-nt#Download]].
+In this page you will find the instructions to generate your own updated version of such database. For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page. If you prefer to download my version of the database, please jump to the [[download section|Centrifuge-nt#download]].
 
 ## Instructions
 
 You will need some high performance computing resources available to be able to generate the Centrifuge nt database. Typically, a _fat-node_ will do the job (I used a 32 cores machine with half a tebibyte memory and a fast scratch storage system). These are the step by step instructions:
 
-1. The first step is to download the NCBI nt database and unzip it (both operations will take some time as it has tens of GiB):
+1. The first step is to download the NCBI **nt** database and unzip it (both operations will take some time as it has tens of GiB):
 ```
 mkdir nt
 cd nt
@@ -49,7 +49,7 @@ And `tail -f nohup.out` to safely follow the progress.
 ## Download
 
 As an alternative to generate your own database, you can download the last version that I have generated:
-* Version: NCBI nt database downloaded in August 2017.
+* Version: NCBI **nt** database downloaded in August 2017.
 * 7z ultra-compressed file (58.2 Gb): [DOWNLOAD nt.cf.7z FILE](http://som1.ific.uv.es/nt/nt.cf.7z)
 * Contents: The files uncompressed are `nt.1.cf`, `nt.2.cf` and `nt.3.cf`, with a total size of about 90 GiB.
 * The md5 file: [DOWNLOAD nt.cf.7z.md5 FILE](http://som1.ific.uv.es/nt/nt.cf.7z.md5)
@@ -62,3 +62,46 @@ You can extract the contents just with:
 ```
 7z e nt.cf.7z
 ```
+## Details
+### NCBI nt Database
+
+It is not true that the NCBI **nt** database contains all the sequences from the NCBI nucleotide databases. Currently, it contains "_all traditional divisions of GenBank, EMBL, and DDBJ excluding GSS, STS, PAT, EST, HTG, and WGS_". So, it does include:
+
+DB | Contents
+:---:|:---
+TSA | Transcriptome shotgun data
+ENV | Environmental samples
+PHG | Phages
+BCT | Bacteria
+INV | Invertebrates
+VRL | Viruses
+MAM | Other mammals
+PLN | Plants
+SYN | Synthetic
+VRT | Other vertebrates
+UNA | Unannotated
+PRI | Primates
+ROD | Rodents
+HTC | High-throughput cDNA
+
+and it does NOT include:
+
+DB | Contents
+:---:|:---
+GSS | Genome survey sequences
+STS | Sequence tagged sites
+PAT | Patented sequences
+EST | Expressed sequence tags
+HTC | High-throughput cDNA
+WGS | Whole-genome shotgun data 
+
+From these latter, in addition to **nt**, the following databases are downloadable from NCBI:
+
+DB | Compressed filename(s)
+:---:|:---
+STS | sts.gz
+PAT | patnt.gz
+EST | est_human.gz, est_mouse.gz, est_others.gz
+HTC | htgs.*tar.gz
+
+The WGS sequences can be downloaded on a project-basis approach. 
