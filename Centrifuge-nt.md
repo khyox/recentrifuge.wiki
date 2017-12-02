@@ -24,13 +24,11 @@ wget ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
 tar xvzf taxdump.tar.gz
 cd ..
 ```
-3. We need to properly generate the accession to taxid mapping file (that will exceed 10 GiB), using the following commands:
+3. We need to properly generate the accession to taxid mapping file (that will exceed 12 GiB), using the following commands:
 ```
 wget "ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_*.accession2taxid.gz"
-gunzip -c nucl_gss.accession2taxid.gz | awk -v OFS='\t' '{print $2, $3}' >> acc2tax.map
-gunzip -c nucl_gb.accession2taxid.gz | awk -v OFS='\t' '{print $2, $3}' >> acc2tax.map
-gunzip -c nucl_est.accession2taxid.gz | awk -v OFS='\t' '{print $2, $3}' >> acc2tax.map
-gunzip -c nucl_wgs.accession2taxid.gz | awk -v OFS='\t' '{print $2, $3}' >> acc2tax.map
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/pdb.accession2taxid.gz
+gunzip -c *.accession2taxid.gz | awk -v OFS='\t' '{print $2, $3}' >> acc2tax.map
 ```
 4. Last but not least, we issue the Centrifuge command that will generate the Centrifuge nt database (this is the part that actually benefits from high performance computing): 
 ```
