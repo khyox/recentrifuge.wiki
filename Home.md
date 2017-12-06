@@ -1,6 +1,6 @@
 Welcome to the Recentrifuge wiki!
 
-With Recentrifuge, researchers can analyze results from the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) classifier using interactive hierarchical pie charts with special emphasis on the score level of the classifications. In addition to control-substracted samples, shared taxa and exclusive taxa per sample are also provided with scores for each taxonomic level of interest, thus enabling robust comparative analysis of multiple samples, particularly in low biomass metagenomics studies.
+With Recentrifuge, researchers can analyze results from the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) and the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) classifiers using interactive hierarchical pie charts with special emphasis on the score level of the classifications. In addition to control-substracted samples, shared taxa and exclusive taxa per sample are also provided with scores for each taxonomic level of interest, thus enabling robust comparative analysis of multiple samples, particularly in low biomass metagenomics studies.
 
 * For installation of the software, please see the [[installation page|Installation]].
 * For instructions about how to run the main recentrifuge script, please see [[running recentrifuge page|Running recentrifuge]].
