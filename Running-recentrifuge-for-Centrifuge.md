@@ -7,11 +7,12 @@ Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to
 ## Details
 The layout of the `recentrifuge` command is:
 ```
-usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE) [-v] [-n PATH] [-m INT]
-                       [-k] [-o FILE] [-i TAXID] [-x TAXID] [-s SCORING]
-                       [--sequential] [-a] [-c]
+usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE | -l FILE) [-g] [-n PATH]
+                       [-m INT] [-y NUMBER] [-k] [-o FILE] [-i TAXID]
+                       [-x TAXID] [-s SCORING] [--sequential] [-a] [-c]
+                       [-e OUTPUT_TYPE]
 ```
-with the following optional arguments:
+with the following optional arguments useful for Centrifuge output analysis:
 
 ```
   -h, --help            show this help message and exit
@@ -22,13 +23,18 @@ with the following optional arguments:
                         Centrifuge/Kraken report files (multiple -r is
                         available to include several samples in plot)
                         (default: None)
-  -v, --verbose         increase output verbosity (default: 0)
+  -g, --debug           increase output verbosity and perform additional
+                        checks (default: False)
   -n PATH, --nodespath PATH
                         path for the nodes information files (nodes.dmp and
                         names.dmp from NCBI) (default: ./taxdump)
   -m INT, --mintaxa INT
                         minimum taxa to avoid collapsing one level to the
                         parent one (default: 10)
+  -y NUMBER, --minscore NUMBER
+                        minimum score/confidence of the classification of a
+                        readto pass the quality filter. All pass by default.
+                        (default: None)
   -k, --nokollapse      show the "cellular organisms" taxon (default: False)
   -o FILE, --outhtml FILE
                         HTML output file (if not given the filename will be
@@ -44,12 +50,15 @@ with the following optional arguments:
                         (default: [])
   -s SCORING, --scoring SCORING
                         type of scoring to be applied, and can be one of
-                        ['SHEL', 'LENGTH', 'LOGLENGTH', 'NORMA'] (default:
-                        SHEL)
+                        ['SHEL', 'LENGTH', 'LOGLENGTH', 'NORMA']
+                        (default: SHEL)
   --sequential          deactivate parallel processing (default: False)
   -a, --avoidcross      avoid cross analysis (default: False)
   -c, --control         take the first sample as negative control (default:
                         False)
+  -e OUTPUT_TYPE, --excel OUTPUT_TYPE
+                        type of scoring to be applied, and can be one of
+                        ['FULL', 'CMPLXCRUNCHER'] (default: FULL)
 ```
 For example, to analyse the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output:
 *  from samples X1 (file _X1.nt_mhl30_k1_cf.out_), X2 (file _X2.nt_mhl30_k1_cf.out_) and X3 (file _X3.nt_mhl30_k1_cf.out_),
