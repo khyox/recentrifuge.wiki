@@ -4,6 +4,7 @@ Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to
 ```
 ~/recentrifuge/recentrifuge.py -l .
 ``` 
+If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [here](/Installation#support-for-lmat-plasmids-classification).
 
 ## Details
 The above-stated solution is Recentrifuge LMAT automatic mode: it searches for directories not starting with a dot under the current one and, in each of them, it will suppose that a set of LMAT output files resides (typically `Long.file.name.ending.in_output??.out`, where the `??` goes from 0 to the number of cores used by LMAT minus one). Then, Recentrifuge will load each sample in parallel, parsing sequentially the output files under each of those subdirectories. Obviously, this is the most convenient mode of operation of Recentrifuge for large sets of samples analyzed by LMAT, to avoid specifying them one by one.
