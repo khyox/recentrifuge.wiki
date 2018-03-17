@@ -2,9 +2,20 @@
 
 The Centrifuge **nt** database is the NCBI **nt** database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
 
-In this page you will find the instructions to generate your own updated version of such database. For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page. If you prefer to download my version of the database, please jump to the [[download section|Centrifuge-nt#download]].
+For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page. If you prefer to download a version of the database, please jump to the [[download section|Centrifuge-nt#download]].
 
-## Instructions
+## Fast-paced way
+
+The most straightforward way of generating an updated version of the **nt** database is using the Makefile provided with Centrifuge:
+```
+cd your_centrifuge_folder/indices
+make THREADS=16 nt
+```
+or whatever number of threads you can dedicate to the build of the nt database. As it will take some time, the larger this number, the better (of course, with the scalability limit of the computer architecture where you are running the code). In addition to Centrifuge, you will need `dustmasker` in your path, a program that identifies and masks out low complexity parts. It is part of the NCBI BLAST command line applications. In case you don't want to do this masking, you can pass `DONT_DUSTMASK=1` to `make`.
+
+If this "automatic" build fails or if you need or want to take control of each stage, in the rest of this page you will find the instructions to generate your own updated version of such database step by step. 
+
+## Step by step instructions
 
 You will need some high performance computing resources available to be able to generate the Centrifuge nt database. Typically, a _fat-node_ will do the job (I used a 32 cores machine with half a tebibyte memory and a fast scratch storage system). These are the step by step instructions:
 
@@ -46,7 +57,9 @@ And `tail -f nohup.out` to safely follow the progress.
 
 ## Download
 
-As an alternative to generate your own database, you can download the last version that I have generated:
+As an alternative to generate your own database, you can download the last version of the **nt** database prepared by the Centrifuge team here: ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/
+
+If you need a previous version, this is one I generated with the procedure described above:
 * Version: NCBI **nt** database downloaded in August 2017.
 * 7z ultra-compressed file (58.2 Gb): [DOWNLOAD nt.cf.7z FILE](http://som1.ific.uv.es/nt/nt.cf.7z)
 * Contents: The files uncompressed are `nt.1.cf`, `nt.2.cf` and `nt.3.cf`, with a total size of about 90 GiB.
