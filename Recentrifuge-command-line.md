@@ -55,7 +55,7 @@ Coarse tuning of algorithm parameters
   -s SCORING, --scoring SCORING
                         type of scoring to be applied, and can be one of
                         ['SHEL', 'LENGTH', 'LOGLENGTH', 'NORMA', 'LMAT',
-                        'CLARK'] (default: SHEL)
+                        'CLARK_C', 'CLARK_G'] (default: SHEL)
   -y NUMBER, --minscore NUMBER
                         minimum score/confidence of the classification of a
                         read to pass the quality filter; all pass by default
@@ -70,7 +70,7 @@ Coarse tuning of algorithm parameters
   -i TAXID, --include TAXID
                         NCBI taxid code to include a taxon and all underneath
                         (multiple -i is available to include several taxid);
-                        by default all the taxa is considered for inclusion
+                        by default, all the taxa are considered for inclusion
                         (default: [])
   -a, --avoidcross      avoid cross analysis (default: False)
 ```
