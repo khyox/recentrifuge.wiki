@@ -20,7 +20,8 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. Howev
   * if you have CLARK(S) results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]].
 
 ### Advanced topics
-For instructions about how to run the sequence extractor, please see [[running Rextract|Running rextract]].
+* For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
+* For instructions about how to run the sequence extractor, please see [[running Rextract|Running rextract]].
 
 This wiki also contains pages with some tips and tricks about Centrifuge:
 * To generate your updated _nt_ database, please check [[Centrifuge nt database|Centrifuge nt]].
