@@ -4,9 +4,10 @@ Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to
 ```
 ~/recentrifuge/recentrifuge.py -l .
 ``` 
-If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [here](/Installation#support-for-lmat-plasmids-classification).
+If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [[here|Installation#support-for-lmat-plasmids-classification]].
 
 ## Details
+### Automatic detection of LMAT outputs
 The above-stated solution is Recentrifuge LMAT automatic mode: it searches for directories not starting with a dot under the current one and, in each of them, it will suppose that a set of LMAT output files resides (typically `Long.file.name.ending.in_output??.out`, where the `??` goes from 0 to the number of cores used by LMAT minus one). Then, Recentrifuge will load each sample in parallel, parsing sequentially the output files under each of those subdirectories. Obviously, this is the most convenient mode of operation of Recentrifuge for large sets of samples analyzed by LMAT, to avoid specifying them one by one.
 
 In case you want to be more specific about the place of the samples to be processed, you can specify the directory that contains the output files for each sample. So, if the samples _S1_, _S2_ and _S3_, for instance, are in the directories `./setA/S1`, `./setA/S2`, `./setB/S3`, respectively, the command would be:
@@ -19,62 +20,51 @@ Finally, if you happen to have several samples analyzed by LMAT in the same dire
 ``` 
 You can mix the two latter approaches, as Recentrifuge will detect if, for the LMAT output files to be parsed, you are selecting a whole directory or just a file prefix to be used inside a directory.
 
-## More details
-The layout of the `recentrifuge` command is:
+### File format
+Recentrifuge reads the direct outputs from LMAT and shows diverse descriptive statistics both about the reads and the LMAT classification process. Note that the output from LMAT is quite verbose and, in the case of large datasets, it could take some minutes to be processed by Recentrifuge. For example, for the LMAT analysis of the SRR829867 dataset using 32 cores and filtering reads classified with a LMAT score under -1, the Recentrifuge console output is:
 ```
-usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE | -l FILE) [-g] [-n PATH]
-                       [-m INT] [-y NUMBER] [-k] [-o FILE] [-i TAXID]
-                       [-x TAXID] [-s SCORING] [--sequential] [-a] [-c]
-                       [-e OUTPUT_TYPE]
+Loading output file ~/SRR829867/SRR829867.fasta.lmat-4-14.20mer.db.lo.rl_output0.out...OK!
+Loading output file ~/SRR829867/SRR829867.fasta.lmat-4-14.20mer.db.lo.rl_output1.out...OK!
+(...)
+Loading output file ~/SRR829867/SRR829867.fasta.lmat-4-14.20mer.db.lo.rl_output31.out...OK!
+  Seqs read: 23_025_264	[2.33 Gnt]
+  Seqs clas: 22_870_103	(0.67% unclassified)
+  Seqs pass: 7_245_243	(68.32% rejected)
+  DB Matching: Multi = 77.0%  Direct = 22.3%  ReadTooShort = 0.0%  LowScore = 0.0%  NoDbHits = 0.7%
+  Scores: min = -1.0, max = 2.8, avr = -0.5
+  Length: min = 101 nt, max = 101 nt, avr = 101 nt
+  4345 taxa with assigned reads
+/Users/martijm/local/lmat-scripts/SRR829867 sample OK!
+Load elapsed time: 347 sec
 ```
-with the following arguments useful for LMAT output analysis:
 
+### More about plasmids
+If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [[here|Installation#support-for-lmat-plasmids-classification]]. Recentrifuge will detect it and proceed to parse the plasmid data using regular expressions. Recentrifuge will output a summary for this parsing and for a sanity check of the plasmid data found:
 ```
-  -h, --help            show this help message and exit
-  -V, --version         show program's version number and exit
-  -l FILE, --lmat FILE  LMAT output dir or file prefix. If just "." is
-                        entered, every subdirectory under the current
-                        directory will be taken as a sample and scanned
-                        looking for LMAT output files. Multiple -l is
-                        available to include several samples in plot.
-                        (default: None)
-  -g, --debug           increase output verbosity and perform additional
-                        checks (default: False)
-  -n PATH, --nodespath PATH
-                        path for the nodes information files (nodes.dmp and
-                        names.dmp from NCBI) (default: ./taxdump)
-  -m INT, --mintaxa INT
-                        minimum taxa to avoid collapsing one level to the
-                        parent one (default: 10)
-  -y NUMBER, --minscore NUMBER
-                        minimum score/confidence of the classification of a
-                        readto pass the quality filter. All pass by default.
-                        (default: None)
-  -k, --nokollapse      show the "cellular organisms" taxon (default: False)
-  -o FILE, --outhtml FILE
-                        HTML output file (if not given the filename will be
-                        inferred from input files) (default: None)
-  -i TAXID, --include TAXID
-                        NCBI taxid code to include a taxon and all underneath
-                        (multiple -i is available to include several taxid).
-                        By default all the taxa is considered for inclusion.
-                        (default: [])
-  -x TAXID, --exclude TAXID
-                        NCBI taxid code to exclude a taxon and all underneath
-                        (multiple -x is available to exclude several taxid)
-                        (default: [])
-  --sequential          deactivate parallel processing (default: False)
-  -a, --avoidcross      avoid cross analysis (default: False)
-  -c, --control         take the first sample as negative control (default:
-                        False)
-  -e OUTPUT_TYPE, --excel OUTPUT_TYPE
-                        type of scoring to be applied, and can be one of
-                        ['FULL', 'CMPLXCRUNCHER'] (default: FULL)
+Loading LMAT plasmids... OK! 
+ Plasmid sanity check:  rejected (taxid error) = 286  rejected (parent error) = 2
+ Plasmid pattern matching:  1st type = 4066   2nd type = 284   other = 0
 ```
+If the debug flag is active (`-g`), Recentrifuge will give details:
+```
+Plasmid taxid ERROR! Taxid=294 already a NCBI taxid. Declared parent is 294 but NCBI parent is 136843.
+	Plasmid details:  Pseudomonas fluorescens strain PC20 plasmid pNAH20, complete sequence[sequence_id 814379][seq_data_id 7244447][tax_node_id 294]
+Plasmid taxid ERROR! Taxid=1318 already a NCBI taxid. Declared parent is 1318 but NCBI parent is 1301.
+	Plasmid details:  Streptococcus parasanguinis plasmid pFW213, complete sequence[sequence_id 806688][seq_data_id 7037937][tax_node_id 1318]
+(...)
+Plasmid parent taxid ERROR! Taxid=2521 and parent=2521.
+	Plasmid details:  Plasmid pADB201 (from Mycoplasma mycoides), complete genome[sequence_id 829559][seq_data_id 8131462][tax_node_id 2521]
+(...)
+```
+
+### Scoring scheme
+Recentrifuge supports the specific scoring scheme of LMAT, which is the default and only choice for LMAT outputs. The `minscore` parameter works for the final LMAT score of the read. LMAT classification scores between 0 and -1 are considered not very reliable, and under -1 the classifications should be used with caution. 
+
+## Advanced example
 As a more complete example, to analyse the the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output:
 *  with the taxonomy files downloaded to /my/tax/dir,
 *  from samples X1 (in directory ./A/X1), X2 (in directory ./B/X1), X3 (in directory ./C/X3) and X4 (in directory ./C/X4),
-*  with negative control CTRL (in directory ./CTRL),
+*  with ONE negative control (in directory ./CTRL),
 *  excluding reads with a LMAT classification score under -1.0,
 *  excluding taxa (un)assigned to _cellular organisms_ (taxid 131567) and assigned to _chordata_ (taxid 7711),
 *  with the output Excel in cmplexCruncher format,
@@ -83,5 +73,6 @@ As a more complete example, to analyse the the [LMAT](https://computation.llnl.g
 the command would be:
 
 ```
-~/recentrifuge/recentrifuge.py -n /my/tax/dir -l ./CTRL -l ./A/X1 -l ./B/X2 -l ./C/X3 -l ./D/X4 -c -y -1.0 -x 131567 -x 7711 -e CMPLXCRUNCHER -o Xsamples.rcf.html
+~/recentrifuge/recentrifuge.py -n /my/tax/dir -l ./CTRL -l ./A/X1 -l ./B/X2 -l ./C/X3 -l ./D/X4 -c 1 -y "-1.0" -x 131567 -x 7711 -e CMPLXCRUNCHER -o Xsamples.rcf.html
 ``` 
+The complete guide to the `recentrifuge` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
