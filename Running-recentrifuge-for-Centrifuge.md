@@ -10,7 +10,7 @@ Sometimes you have a lot of samples and you just want to "recentrifuge" all of t
 
 ## Details
 ### File format
-Recentrifuge reads the direct output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50:
+Recentrifuge reads the direct output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50, the Recentrifuge console output is:
 ```
 Loading output file EnvSample_mhl35_k1_cf.out... OK!
   Seqs read: 2_828_017	[698.21 Mnt]
@@ -48,4 +48,4 @@ the command would be:
 ~/recentrifuge/recentrifuge.py -n /my/tax/dir -c 1 -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
 ``` 
 
-The complete guide to the `recentrifuge` options and flag is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
+The complete guide to the `recentrifuge` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
