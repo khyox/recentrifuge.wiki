@@ -1,79 +1,51 @@
 ## Quick start
-Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyze and compare the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output from samples _S1_, _S2_ and _S3_, for instance. Provided you have used `retaxdump` to populate `./taxdump`, the command would be:
+Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyze and compare the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output from samples _S1_, _S2_ and _S3_, for instance. Provided you have already used `retaxdump` to populate `./taxdump`, the command would be:
 ```
 ~/recentrifuge/recentrifuge.py -f S1.out -f S2.out -f S3.out
 ``` 
-Sometimes you have a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_outputs_dir`, you do that with just the following line:
+Sometimes you have a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_outputs_dir`, you achieve that with the following line:
 ```
 ~/recentrifuge/recentrifuge.py -f my_outputs_dir
 ``` 
 
 ## Details
-The layout of the `recentrifuge` command is:
+### File format
+Recentrifuge reads the direct output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50:
 ```
-usage: recentrifuge.py [-h] [-V] (-f FILE | -r FILE | -l FILE) [-g] [-n PATH]
-                       [-m INT] [-y NUMBER] [-k] [-o FILE] [-i TAXID]
-                       [-x TAXID] [-s SCORING] [--sequential] [-a] [-c]
-                       [-e OUTPUT_TYPE]
+Loading output file EnvSample_mhl35_k1_cf.out... OK!
+  Seqs read: 2_828_017	[698.21 Mnt]
+  Seqs clas: 468_295	(83.44% unclassified)
+  Seqs pass: 314_510	(32.84% rejected)
+  Scores: min = 50.0, max = 207.3, avr = 105.4
+  Length: min = 80 nt, max = 302 nt, avr = 258 nt
+  2796 taxa with assigned reads
+Building from raw data... EnvSample_mhl35_k1_cf sample OK!
+Load elapsed time: 3.6 sec
 ```
-with the following optional arguments useful for Centrifuge output analysis:
+### Scoring schemes
+There are different options to score the reads classified by Centrifuge, which could be selected with the option _-s/--scoring_. Recentrifuge supports the following scoring schemes for Centrifuge:
 
-```
-  -h, --help            show this help message and exit
-  -V, --version         show program's version number and exit
-  -f FILE, --file FILE  Centrifuge output files. If a single directory is
-                        entered, every .out file inside will be taken as a
-                        different sample. Multiple -f is available to include
-                        several samples. (default: None)
-  -r FILE, --report FILE
-                        Centrifuge/Kraken report files (multiple -r is
-                        available to include several samples) (default: None)
-  -g, --debug           increase output verbosity and perform additional
-                        checks (default: False)
-  -n PATH, --nodespath PATH
-                        path for the nodes information files (nodes.dmp and
-                        names.dmp from NCBI) (default: ./taxdump)
-  -m INT, --mintaxa INT
-                        minimum taxa to avoid collapsing one level to the
-                        parent one (default: 10)
-  -y NUMBER, --minscore NUMBER
-                        minimum score/confidence of the classification of a
-                        readto pass the quality filter. All pass by default.
-                        (default: None)
-  -k, --nokollapse      show the "cellular organisms" taxon (default: False)
-  -o FILE, --outhtml FILE
-                        HTML output file (if not given the filename will be
-                        inferred from input files) (default: None)
-  -i TAXID, --include TAXID
-                        NCBI taxid code to include a taxon and all underneath
-                        (multiple -i is available to include several taxid).
-                        By default all the taxa is considered for inclusion.
-                        (default: [])
-  -x TAXID, --exclude TAXID
-                        NCBI taxid code to exclude a taxon and all underneath
-                        (multiple -x is available to exclude several taxid)
-                        (default: [])
-  -s SCORING, --scoring SCORING
-                        type of scoring to be applied, and can be one of
-                        ['SHEL', 'LENGTH', 'LOGLENGTH', 'NORMA']
-                        (default: SHEL)
-  --sequential          deactivate parallel processing (default: False)
-  -a, --avoidcross      avoid cross analysis (default: False)
-  -c, --control         take the first sample as negative control (default:
-                        False)
-  -e OUTPUT_TYPE, --excel OUTPUT_TYPE
-                        type of scoring to be applied, and can be one of
-                        ['FULL', 'CMPLXCRUNCHER'] (default: FULL)
-```
-For example, to analyze the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output:
+* **SHEL** (_Single Hit Equivalent Length_): This is a score value roughly equivalent to the length in pair bases of a single hit to the database. It is calculated as the square root of the Centrifuge score, plus 15. This is currently the default scoring scheme for Centrifuge data in Recentrifuge.
+* **LENGTH**: The score of a read will be its length (or the combined length of mate pairs).
+* **LOGLENGTH**: Logarithm (base 10) of the length score.
+* **NORMA**: This score is the normalized score SHEL / LENGTH, so it takes into account both the assignment quality and the length of the read. 
+
+The last three scoring schemes are very useful when there are reads with a diverse order of magnitude in length, like in nanopore sequencing.
+
+For every scoring scheme, the `minscore` parameter works for the calculated SHEL score of the read. So, for example, a `minscore` of 35 (indicated with the `-y 35` option) will filter the same reads independently of the scoring scheme selected.
+
+## Advanced example
+Let's review a more complex example in depth: to analyze the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output:
 *  from samples X1 (file _X1.nt_mhl30_k1_cf.out_), X2 (file _X2.nt_mhl30_k1_cf.out_) and X3 (file _X3.nt_mhl30_k1_cf.out_),
-*  with negative control CTRL (file _CTRL.nt_mhl30_k1_cf.out_),
+*  with ONE negative control (file _CTRL.nt_mhl30_k1_cf.out_),
 *  but excluding taxa assigned to _chordata_ (taxid 7711), _unclassified sequences_ (taxid 12908) and _other sequences_ (taxid 28384),
 *  with the taxonomy files downloaded to /my/tax/dir,
-*  and saving the output to _Xsamples.rcf.html_ file,
+*  and saving the output to _Xsamples.rcf.html_ file (and to _Xsamples.rcf.xls_),
 
 the command would be:
 
 ```
-~/recentrifuge/recentrifuge.py -n /my/tax/dir -c -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
+~/recentrifuge/recentrifuge.py -n /my/tax/dir -c 1 -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
 ``` 
+
+The complete guide to the `recentrifuge` options and flag is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
