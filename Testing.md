@@ -5,7 +5,7 @@ The test dataset included with Recentrifuge is designed to efficiently check and
 ### Prerequisites
 Let's start taking for granted that you have installed the code in `~/recentrifuge`, you have already used `retaxdump` to populate `./taxdump` and now you would like to test Recentrifuge. We will use `remock` to generate the test samples with desired taxa and abundances, as previously determined.
 
-### Remock
+### Executing Remock
 `Remock` works in two separate modes of input and two distinct modes of generating datasets, for a total of four different combined modes. The inputs could be either a text file per sample belonging to the dataset or an excel with the complete information for the dataset. The generation of the dataset can be with a random score or based on a specific file (a Centrifuge output file). Now, we will detail the two modes of `remock` covering random score generation. The test dataset is available as both text files and excel so that either option should work to perform this step of the testing.
 
 #### A text file per sample
@@ -29,7 +29,7 @@ The name of these files could be given to `remock` on a one-by-one basis, but fo
 ```
 ~/recentrifuge/remock.py -m ~/recentrifuge/test/ -r 35 -g
 ``` 
-After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debug `-g` argument in the command line, for each file, `remock` will write detailed statistics:
+After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debugging `-g` argument in the command line, for each file, `remock` will write to the console details about the data loaded:
 ```
 Processing /Users/martijm/local/recentrifuge/test/ctrl1.mck file:
 600 	reads for taxid	 9606 	( Homo sapiens )
@@ -41,7 +41,28 @@ Generating /Users/martijm/local/recentrifuge/test/ctrl1.out file... 1000 reads O
 ```
 
 #### An excel with all the samples
-In this case, `remock` will read the taxa and abundances from an excel file and also use a random score generated with a minimum hit length (MHL) of 35. The excel file has a first row with the labels of the samples. The first column is merely informative, and its label should be `RECENTRIFUGE MOCK`. The second column contains the different taxids, and its label is `TAXID`. The last row is discarded and could contain useful info for the validation, such as the accumulated absolute frequencies per sample. All this format is more clear with a real example:
+In this case, `remock` will read the taxa and abundances from an excel file and also use a random score generated with a minimum hit length (MHL) of 35. The excel file has a first row with the labels of the samples. The first column is merely informative, and its label should be `RECENTRIFUGE MOCK`. The second column contains the different taxids, and its label is `TAXID`. The last row is discarded and could contain useful info for the validation, such as the accumulated absolute frequencies per sample. This required format is more clear with a real example:
 
 [[https://github.com/khyox/rcf-aux/blob/master/remock_excel.gif|alt=excel with remock data]]
 
+In this case, to ease the testing, the background colors of each taxon are related to the colors used in the debugging messages of the robust contamination removal algorithm. The name of the excel files is passed to `remock` using the `-x` argument:
+
+```
+~/recentrifuge/remock.py -x ~/recentrifuge/test/mock.xlsx -r 35 -g
+```
+Again, after loading the NCBI nodes and names files and populating internal data structures, since the debugging `-g` argument is present in the command line, `remock` will detail the data loaded:
+```
+          ctrl1  ctrl2  ctrl3  smpl1  smpl2  smpl3  smpl4
+TAXID
+9606      8650   6000   8650   3400   2800   1800   2000
+1747        50   2800      5   1000   1000   1000   1000
+9598       100     11     50    500    500    500    500
+562         50     50     50    500    500    500    500
+(...)
+1         1000   1000   1000   1000   1000   1000   1000
+Generating /Users/martijm/local/recentrifuge/test/ctrl1.out file... 10000 reads OK!
+Generating /Users/martijm/local/recentrifuge/test/ctrl2.out file... 10000 reads OK!
+(...)
+Generating /Users/martijm/local/recentrifuge/test/smpl4.out file... 10000 reads OK!
+```
+### Executing Recentrifuge
