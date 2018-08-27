@@ -31,13 +31,13 @@ The name of these files could be given to `remock` on a one-by-one basis, but fo
 ``` 
 After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debugging `-g` argument in the command line, for each file, `remock` will write to the console details about the data loaded:
 ```
-Processing /Users/martijm/local/recentrifuge/test/ctrl1.mck file:
+Processing ~/recentrifuge/test/ctrl1.mck file:
 600 	reads for taxid	 9606 	( Homo sapiens )
 250 	reads for taxid	 1747 	( Cutibacterium acnes )
 50 	reads for taxid	 562 	( Escherichia coli )
 25 	reads for taxid	 4577 	( Zea mays )
 (...)
-Generating /Users/martijm/local/recentrifuge/test/ctrl1.out file... 1000 reads OK!
+Generating ~/recentrifuge/test/ctrl1.out file... 1000 reads OK!
 ```
 
 #### An excel with all the samples
@@ -60,9 +60,9 @@ TAXID
 562         50     50     50    500    500    500    500
 (...)
 1         1000   1000   1000   1000   1000   1000   1000
-Generating /Users/martijm/local/recentrifuge/test/ctrl1.out file... 10000 reads OK!
-Generating /Users/martijm/local/recentrifuge/test/ctrl2.out file... 10000 reads OK!
+Generating ~/recentrifuge/test/ctrl1.out file... 10000 reads OK!
+Generating ~/recentrifuge/test/ctrl2.out file... 10000 reads OK!
 (...)
-Generating /Users/martijm/local/recentrifuge/test/smpl4.out file... 10000 reads OK!
+Generating ~/recentrifuge/test/smpl4.out file... 10000 reads OK!
 ```
 ### Executing Recentrifuge
