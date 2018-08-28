@@ -85,7 +85,33 @@ The execution of Recentrifuge with the above command generates an HTML file (`my
 * Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand the detailed output of the robust contamination removal algorithm.
 
 ## Understanding the messages of the robust contamination removal algorithm
-The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information includes the type of contaminant, the values of the thresholds and the relative frequency of the taxon in each sample of the study.
-
+The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information includes the type of contaminant, the values of the thresholds and the relative frequency of the taxon in each sample of the study. For the case of the taxonomic level of "species" we have:
+```
+Analysis for taxonomic rank "species":
+   (...)
+Robust contamination removal: Searching for contaminants...
+critical:	 9606 Homo sapiens relfreq: [0.9, 0.6, 0.9][0.3, 0.3, 0.2, 0.2] 
+other cont:	 1982305 Propionibacterium virus SKKY lims: [0.09]<[5] relfreq: [0.005, 0, 0.002][0.0005, 0.01, 0.02, 0.02] 
+mild cont:	 562 Escherichia coli relfreq: [0.005, 0.005, 0.005][0.05, 0.05, 0.05, 0.05] 
+mild cont:	 9598 Pan troglodytes relfreq: [0.01, 0.001, 0.005][0.05, 0.05, 0.05, 0.05] 
+crossover:	 2209 Methanosarcina mazei lims: [0.002]<[0.1] relfreq: [0.0001, 0.0001, 0.0001][0.2, 0.0002, 0.0002, 0.0002] crossover: [T, F, F, F] 
+	-> Include 2209 just in: smpl1
+just-ctrl:	 4565 Triticum aestivum relfreq: [0.003, 0.004, 0.004][0, 0, 0, 0] 
+other cont:	 76773 Malassezia globosa lims: [0.08]<[1e+01] relfreq: [0, 0.002, 0.01][0.05, 0.05, 0.05, 0.05] 
+crossover:	 2208 Methanosarcina barkeri lims: [0.0009]<[0.06] relfreq: [6e-05, 0, 6e-05][0.0001, 7e-05, 0.06, 0.0001] crossover: [F, F, T, F] 
+	-> Include 2208 just in: smpl3
+just-ctrl:	 4577 Zea mays relfreq: [0.0005, 0.0005, 0.0005][0, 0, 0, 0] 
+severe: 	 1747 Cutibacterium acnes relfreq: [0.005, 0.3, 0.0005][0.1, 0.1, 0.1, 0.1] 
+```
+In text consoles supporting color, the output is colores with different meanings, for example, the name of the taxon is colored according to the type of contaminant:
 [[https://github.com/khyox/rcf-aux/blob/master/robConRem_output.gif|alt=Some messages of the robust contamination removal algorithm]]
 
+The colors, types of contaminants and rules are the following:
+[[https://github.com/khyox/rcf-aux/blob/master/types_contam.gif|alt=Types of contaminants and rules]]
+
+The default parameters are:
+```
+SEVR_CONTM_MIN_RELFREQ: float = 0.01
+MILD_CONTM_MIN_RELFREQ: float = 0.001
+```
+These and other parameters of the robust contamination removal algorithm are loaded from the file `recentrifuge/params.py` so that the user can easily modify their values from their defaults.
