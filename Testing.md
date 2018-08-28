@@ -82,7 +82,7 @@ The execution of Recentrifuge with the above command generates an HTML file (`my
 * Interactively, loading the HTML file in a javascript-enabled browser, and comparing the results in the hierarchical pie plots with [the validation HTML file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.html),
 * Numerically, loading the excel file in a spreadsheet program and comparing with the results contained in the
  [the validation Excel file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.xlsx),
-* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand the detailed output of the robust contamination removal algorithm.
+* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand and validate the detailed output of the robust contamination removal algorithm.
 
 ## Understanding the messages of the robust contamination removal algorithm
 ### Format and meaning of the messages
@@ -131,6 +131,6 @@ The taxa and colors of the detected contaminants should match the ones in the ex
 * Mild contamination (in blue): _Escherichia coli_ and _Pan troglodites_ 
 * Contamination exclusive to controls (in cyan): _Triticum aestivum_ and _Zea mays_
 * Crossover contamination (in purple):
-  * _Methanosarcina mazei_ with sample `smpl1` as source, and contaminating all the samples
-  * _M. barkeri_ with sample `smpl3` as source, and contaminating all the samples except the 2nd negative control.
+  * _Methanosarcina mazei_, with sample `smpl1` as source, and contaminating all the samples
+  * _M. barkeri_, with sample `smpl3` as source, and contaminating all the samples except the 2nd negative control.
 * Other contamination (in grey): _Propionibacterium virus SKKY_ and _Malassezia globosa_
