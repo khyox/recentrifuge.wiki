@@ -85,7 +85,26 @@ The execution of Recentrifuge with the above command generates an HTML file (`my
 * Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand the detailed output of the robust contamination removal algorithm.
 
 ## Understanding the messages of the robust contamination removal algorithm
-The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information includes the type of contaminant, the values of the thresholds and the relative frequency of the taxon in each sample of the study. For the case of the taxonomic level of "species" we have:
+### Format and meaning of the messages
+The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information can include the type of contaminant, the values of the thresholds of the crossover tests (`lims`), the relative frequency of the taxon in each sample of the study (`relfrec`), and the detection of crossovers with the source samples, if any. 
+
+In text consoles supporting color, the output is colored with different meanings, for example, the name of the taxon is colored according to the type of contaminant. The colors, types of contaminants and rules are the following:
+[[https://github.com/khyox/rcf-aux/blob/master/types_contam.gif|alt=Types of contaminants and rules]]
+where the default values for the parameters are:
+```
+SEVR_CONTM_MIN_RELFREQ: float = 0.01
+MILD_CONTM_MIN_RELFREQ: float = 0.001
+```
+
+These and other parameters of the robust contamination removal algorithm are loaded from the file `recentrifuge/params.py` so that the user can easily modify their values from their defaults.
+
+The two values after `lims` are the limits imposed on the taxon relative frequency by both tests of the crossover check (colored in green): the first is from the outlier test, and the latter is from the order of magnitude test. After, the taxon relative frequency for the controls and other samples is shown.
+
+Please see the Recentrifuge paper for a detailed discussion of the robust contamination removal algorithm, including the crossover check.
+
+### Application to the test dataset
+
+In our test dataset, for the case of the taxonomic level of "species" we have:
 ```
 Analysis for taxonomic rank "species":
    (...)
@@ -103,15 +122,15 @@ crossover:	 2208 Methanosarcina barkeri lims: [0.0009]<[0.06] relfreq: [6e-05, 0
 just-ctrl:	 4577 Zea mays relfreq: [0.0005, 0.0005, 0.0005][0, 0, 0, 0] 
 severe: 	 1747 Cutibacterium acnes relfreq: [0.005, 0.3, 0.0005][0.1, 0.1, 0.1, 0.1] 
 ```
-In text consoles supporting color, the output is colores with different meanings, for example, the name of the taxon is colored according to the type of contaminant:
+In a console supporting color, the output is colored:
 [[https://github.com/khyox/rcf-aux/blob/master/robConRem_output.gif|alt=Some messages of the robust contamination removal algorithm]]
 
-The colors, types of contaminants and rules are the following:
-[[https://github.com/khyox/rcf-aux/blob/master/types_contam.gif|alt=Types of contaminants and rules]]
-
-The default parameters are:
-```
-SEVR_CONTM_MIN_RELFREQ: float = 0.01
-MILD_CONTM_MIN_RELFREQ: float = 0.001
-```
-These and other parameters of the robust contamination removal algorithm are loaded from the file `recentrifuge/params.py` so that the user can easily modify their values from their defaults.
+The taxa and colors of the detected contaminants should match the ones in the excel file of the test dataset, so we finally have:
+* Critical contamination (in red): _Homo sapiens_.
+* Severe contamination (in yellow): _Cutibacterium acnes_
+* Mild contamination (in blue): _Escherichia coli_ and _Pan troglodites_ 
+* Contamination exclusive to controls (in cyan): _Triticum aestivum_ and _Zea mays_
+* Crossover contamination (in purple):
+  * _Methanosarcina mazei_ with sample `smpl1` as source, and contaminating all the samples
+  * _M. barkeri_ with sample `smpl3` as source, and contaminating all the samples except the 2nd negative control.
+* Other contamination (in grey): _Propionibacterium virus SKKY_ and _Malassezia globosa_
