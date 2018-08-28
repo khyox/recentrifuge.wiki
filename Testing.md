@@ -41,7 +41,7 @@ Generating ~/recentrifuge/test/ctrl1.out file... 1000 reads OK!
 ```
 
 #### An excel with all the samples
-In this case, `remock` will read the taxa and abundances from an excel file and also use a random score generated with a minimum hit length (MHL) of 35. The excel file has a first row with the labels of the samples. The first column is merely informative, and its label should be `RECENTRIFUGE MOCK`. The second column contains the different taxids, and its label is `TAXID`. The last row is discarded and could contain useful info for the validation, such as the accumulated absolute frequencies per sample. This required format is more clear with a real example:
+In this case, `remock` will read the taxa and abundances from an excel file and also use a random score generated with a minimum hit length (MHL) of 35. The excel file has a first row with the labels of the samples. The first column is merely informative, and its label should be `RECENTRIFUGE MOCK`. The second column contains the different taxids, and its label is `TAXID`. The last row is discarded and could contain useful info for the validation, such as the accumulated absolute frequencies per sample. This required format is more evident with a real example:
 
 [[https://github.com/khyox/rcf-aux/blob/master/remock_excel.gif|alt=excel with remock data]]
 
@@ -54,15 +54,32 @@ Again, after loading the NCBI nodes and names files and populating internal data
 ```
           ctrl1  ctrl2  ctrl3  smpl1  smpl2  smpl3  smpl4
 TAXID
-9606      8650   6000   8650   3400   2800   1800   2000
-1747        50   2800      5   1000   1000   1000   1000
-9598       100     11     50    500    500    500    500
-562         50     50     50    500    500    500    500
+9606     86644  60126  86644  34090  28243  18189  20315
+1747       500  28000     50  10000  10000  10000  10000
+9598      1000    110    500   5000   5000   5000   5000
+562        500    500    500   5000   5000   5000   5000
 (...)
-1         1000   1000   1000   1000   1000   1000   1000
-Generating ~/recentrifuge/test/ctrl1.out file... 10000 reads OK!
-Generating ~/recentrifuge/test/ctrl2.out file... 10000 reads OK!
+1        10000  10000  10000  10000  10000  10000  10000
+Generating ~/recentrifuge/test/ctrl1.out file... 100000 reads OK!
+Generating ~/recentrifuge/test/ctrl2.out file... 100000 reads OK!
 (...)
-Generating ~/recentrifuge/test/smpl4.out file... 10000 reads OK!
+Generating ~/recentrifuge/test/smpl4.out file... 100000 reads OK!
 ```
 ### Executing Recentrifuge
+
+Recentrifuge keeps the relative path of the samples, which is convenient in large repositories of metagenomic datasets. In this case, we will obtain the results relative to the test path, so we move to the testing directory and issue the following commands: 
+```
+cd ~/recentrifuge/test
+~/recentrifuge/recentrifuge.py -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -g
+```
+
+The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will reduce it from 10 (the default value, as in LMAT) to 5. Please, see the Recentrifuge paper for further details and examples about both `minscore` and `mintaxa`.
+
+### Validation
+The execution of Recentrifuge with the above command generates an HTML file (`myTEST.rcf.html`), an excel file (`myTEST.rcf.xlsx`), and detailed console output. The validation of the results is achieved, either:
+* Interactively, loading the HTML file in a javascript-enabled browser, and comparing the results in the hierarchical pie plots with [the validation HTML file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.html),
+* Numerically, loading the excel file in a spreadsheet program and comparing with the results contained in the
+ [the validation Excel file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.xlsx),
+* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt).
+
+
