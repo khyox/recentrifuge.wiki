@@ -6,7 +6,9 @@ The test dataset included with Recentrifuge is designed to efficiently check and
 Let's start taking for granted that you have installed the code in `~/recentrifuge`, you have already used `retaxdump` to populate `./taxdump` and now you would like to test Recentrifuge. We will use `remock` to generate the test samples with desired taxa and abundances, as previously determined.
 
 ### Executing Remock
-`Remock` works in two separate modes of input and two distinct modes of generating datasets, for a total of four different combined modes. The inputs could be either a text file per sample belonging to the dataset or an excel with the complete information for the dataset. The generation of the dataset can be with a random score or based on a specific file (a Centrifuge output file). Now, we will detail the two modes of `remock` covering random score generation. The test dataset is available as both text files and excel so that either option should work to perform this step of the testing.
+`Remock` works in two separate modes of input and two distinct modes of generating datasets, for a total of four different combined modes. The inputs could be either a text file per sample belonging to the dataset or an excel with the complete information for the dataset. The generation of the dataset can be with a random score or based on a specific file (a Centrifuge output file). Now, we will detail the two modes of `remock` covering random score generation. Test datasets are available as both text files and an excel file. 
+
+**NOTE**: Although either option works to perform this step of the testing, for the sake of compactness, we will continue the testing procedure with the dataset contained in the excel file.
 
 #### A text file per sample
 In this example, `remock` will read the taxa and abundances from a collection of text files and use a random score generated with a minimum hit length (MHL) of 35. The text files should have an NCBI taxid, one per line, and its absolute abundance (counts) separated from the taxid by a tabulator. Comments are allowed with `#` at the beginning of the line. The following is an example of the beginning of a real file:
@@ -54,7 +56,7 @@ Again, after loading the NCBI nodes and names files and populating internal data
 ```
           ctrl1  ctrl2  ctrl3  smpl1  smpl2  smpl3  smpl4
 TAXID
-9606     86644  60126  86644  34090  28243  18189  20315
+9606     87130  60576  87130  34171  28324  18270  20396
 1747       500  28000     50  10000  10000  10000  10000
 9598      1000    110    500   5000   5000   5000   5000
 562        500    500    500   5000   5000   5000   5000
@@ -82,5 +84,8 @@ The execution of Recentrifuge with the above command generates an HTML file (`my
  [the validation Excel file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.xlsx),
 * Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand the detailed output of the robust contamination removal algorithm.
 
-## Understanding the robust contamination removal algorithm messages
+## Understanding the messages of the robust contamination removal algorithm
 The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information includes the type of contaminant, the values of the thresholds and the relative frequency of the taxon in each sample of the study.
+
+[[https://github.com/khyox/rcf-aux/blob/master/robConRem_output.gif|alt=Some messages of the robust contamination removal algorithm]]
+
