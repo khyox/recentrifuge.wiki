@@ -73,13 +73,14 @@ cd ~/recentrifuge/test
 ~/recentrifuge/recentrifuge.py -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -g
 ```
 
-The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will reduce it from 10 (the default value, as in LMAT) to 5. Please, see the Recentrifuge paper for further details and examples about both `minscore` and `mintaxa`.
+The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will reduce it from 10 (the default value, as in LMAT) to 5. Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
 
 ### Validation
 The execution of Recentrifuge with the above command generates an HTML file (`myTEST.rcf.html`), an excel file (`myTEST.rcf.xlsx`), and detailed console output. The validation of the results is achieved, either:
 * Interactively, loading the HTML file in a javascript-enabled browser, and comparing the results in the hierarchical pie plots with [the validation HTML file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.html),
 * Numerically, loading the excel file in a spreadsheet program and comparing with the results contained in the
  [the validation Excel file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.xlsx),
-* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt).
+* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand the detailed output of the robust contamination removal algorithm.
 
-
+## Understanding the robust contamination removal algorithm messages
+The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information includes the type of contaminant, the values of the thresholds and the relative frequency of the taxon in each sample of the study.
