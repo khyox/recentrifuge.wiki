@@ -89,7 +89,7 @@ The execution of Recentrifuge with the above command generates an HTML file (`my
 The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information can include the type of contaminant, the values of the thresholds of the crossover tests (`lims`), the relative frequency of the taxon in each sample of the study (`relfrec`), and the detection of crossovers with the source samples, if any. 
 
 In text consoles supporting color, the output is colored with different meanings, for example, the name of the taxon is colored according to the type of contaminant. The colors, types of contaminants and rules are the following:
-[[https://github.com/khyox/rcf-aux/blob/master/types_contam.gif|alt=Types of contaminants and rules]]
+[[https://github.com/khyox/rcf-aux/blob/master/type_contam.gif|alt=Types of contaminants and rules]]
 where the default values for the parameters are:
 ```
 SEVR_CONTM_MIN_RELFREQ: float = 0.01
