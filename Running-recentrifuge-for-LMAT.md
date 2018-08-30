@@ -62,9 +62,9 @@ Recentrifuge supports the specific scoring scheme of LMAT, which is the default 
 
 ## Advanced example
 As a more complete example, to analyse the the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output:
-*  with the taxonomy files downloaded to /my/tax/dir,
-*  from samples X1 (in directory ./A/X1), X2 (in directory ./B/X1), X3 (in directory ./C/X3) and X4 (in directory ./C/X4),
-*  with ONE negative control (in directory ./CTRL),
+*  with the taxonomy files downloaded to `/my/tax/dir`,
+*  from samples X1 (in directory `./A/X1`), X2 (in directory `./B/X1`), X3 (in directory `./C/X3`) and X4 (in directory `./C/X4`),
+*  with ONE negative control (in directory `./CTRL`),
 *  excluding reads with a LMAT classification score under -1.0,
 *  excluding taxa (un)assigned to _cellular organisms_ (taxid 131567) and assigned to _chordata_ (taxid 7711),
 *  with the output Excel in cmplexCruncher format,
