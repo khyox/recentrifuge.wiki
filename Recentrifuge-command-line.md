@@ -93,7 +93,7 @@ Fine tuning of algorithm parameters
                         (default: False)
   --nokollapse          show the "cellular organisms" taxon (default: False)
 ```
-### Advanced:
+### Advanced
 Advanced modes of running
 ```
   -g, --debug           increase output verbosity and perform additional
