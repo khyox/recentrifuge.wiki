@@ -1,6 +1,9 @@
 ## Overview
-1.  **Basic requirements**: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge, with the exception of _biopython_ for LMAT support and, optionally, _pandas_ for exporting results to Excel.
-2. **Getting the code**: just clone the repository.
+1.  **Basic requirements**: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge with the exception of _biopython_ for LMAT support and, optionally, _pandas_ for exporting results to Excel.
+  * If you need help with the installation and setup of Python 3.6 or higher, please consult [Python Setup and Usage ](https://docs.python.org/3/using/index.html).
+  * In case you need help with _pandas_ installation, have a look at [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html).
+  * Should you need help installing _biopython_, please check [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html).
+2. **Getting the code**: just clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in  case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 3. **Getting the databases**: in the cloning dir, execute `retaxdump.py`. It will download and unzip the required local databases from NCBI servers under the subdirectory `taxdump`. For LMAT plasmids support please read [this](#support-for-lmat-plasmids-classification).
 4. **Testing (optional step)**: Please see detailed instructions about testing and validating your Recentrifuge installation [[here|Testing]].
 5. At this point, **Recentrifuge is ready** to analyze your samples:
