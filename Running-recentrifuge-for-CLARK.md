@@ -30,8 +30,8 @@ Load elapsed time: 97 sec
 ### Scoring schemes
 There are different options to score the reads classified by CLARK. Recentrifuge support the following specific scoring schemes for CLARK, which could be selected with the option _-s/--scoring_.:
 
-* **SHEL** (_Single Hit Equivalent Length_): This is a score value in pair bases roughly equivalent to a single hit to the database. In CLARK, between the two assignments, this is the hit count score result of the top or the classified one. This is currently the default scoring scheme for CLARK data in Recentrifuge.
-* **CLARK_C**: This scoring scheme is only available for CLARK-S output. It takes the confidence score as the score for a read ,  `conf=h1/(h1+h2)`, or `1-conf=h2/(h1+h2)` in case the majority of a read is not classified (1st assignment unclassified). 
+* **SHEL** (_Single Hit Equivalent Length_): This is a score value in pair bases roughly equivalent to a single hit to the database. In CLARK, between the two assignments, this is the hit count score result of the top or the classified one, plus the default k-mer length (31). This is currently the default scoring scheme for CLARK data in Recentrifuge, but you will probably want to try also the following scoring scheme (`CLARK_C`) for your datasets.
+* **CLARK_C**: This scoring scheme is only available for CLARK-S output. It takes the confidence score as the score for a read,  `conf=h1/(h1+h2)`, or `1-conf=h2/(h1+h2)` in case the majority of a read is not classified (1st assignment unclassified). If you use this scoring, you will probably want to filter to a minimum of 0.5 (`-y 0.5`) or beyond, as under 0.5 the assignments have very low confidence.
 * **CLARK_G**: This scheme scores every read with its CLARK gamma score, so it is only available for this classifier.
 
 For each of those scoring schemes, the `minscore` parameter works for the statistics selected as the score: hit counts, confidence, and gamma, respectively. So, for example, a `minscore` of 1 (indicated with the `-y 1` option) for a _SHEL_ scoring will not filter a single read, while for _CLARK_C_ scoring no read will pass the filter.
