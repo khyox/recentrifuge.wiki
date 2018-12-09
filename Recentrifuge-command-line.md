@@ -1,13 +1,11 @@
 ## Command layout
 
-The layout of the `recentrifuge` command (ver. 0.20) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 0.23) is:
 ```
-usage: recentrifuge.py [-h] [-V] [-n PATH]
-                       (-f FILE | -l FILE | -k FILE | -r FILE) [-o FILE]
-                       [-e OUTPUT_TYPE] [-c CONTROLS_NUMBER] [-s SCORING]
-                       [-y NUMBER] [-m INT] [-x TAXID] [-i TAXID] [-a]
-                       [-z NUMBER] [-w INT] [-u OPTION] [-t] [--nokollapse]
-                       [-g] [--sequential]
+usage: rcf [-h] [-V] [-n PATH] (-f FILE | -l FILE | -k FILE | -r FILE)
+           [-o FILE] [-e OUTPUT_TYPE] [-c CONTROLS_NUMBER] [-s SCORING]
+           [-y NUMBER] [-m INT] [-x TAXID] [-i TAXID] [-a] [-z NUMBER]
+           [-w INT] [-u OPTION] [-t] [--nokollapse] [-g] [--sequential]
 ```
 ## Groups of options and flags
 
