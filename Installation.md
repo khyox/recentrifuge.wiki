@@ -1,9 +1,18 @@
 ## Overview
-1.  **Basic requirements**: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge with the exception of _biopython_ for LMAT support and, optionally, _pandas_ for exporting results to Excel/CSV/TSV as extra files.
-  * If you need help with the installation and setup of Python 3.6 or higher, please consult [Python Setup and Usage ](https://docs.python.org/3/using/index.html).
-  * In case you need help with _pandas_ installation, have a look at [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html).
-  * Should you need help installing _biopython_, please check [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html).
-2. **Getting the code**: just clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+1.  **Basic requirements**: Python 3.6 is required. No modules beyond Python Standard Library ones are used by Recentrifuge with the exception of _biopython_ and, optionally, _pandas_ for exporting results to CSV or TSV as extra files or for testing Recentrifuge. Additionally, for testing and for _pandas_ to export results in Excel format, _openpyxl_ package is also required. If you need help with the installation and setup of Python 3.6 or higher, please consult [Python Setup and Usage ](https://docs.python.org/3/using/index.html).
+2. **Getting the code**: 
+  * Option 1 (recommended): Get the Recentrifuge PyPI package. 
+```
+$ pip install recentrifuge
+```
+  To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need:
+```
+$ pip install pandas openpyxl
+```
+  * Option 2: Clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+    * In case you need help with _pandas_ installation, have a look at [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html).
+    * Should you need help installing _biopython_ or _openpyxl_, please check [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
+
 3. **Getting the databases**: in the cloning dir, execute `retaxdump.py`. It will download and unzip the required local databases from NCBI servers under the subdirectory `taxdump`. For LMAT plasmids support please read [this](#support-for-lmat-plasmids-classification).
 4. **Testing (optional step)**: Please see detailed instructions about testing and validating your Recentrifuge installation [[here|Testing]].
 5. At this point, **Recentrifuge is ready** to analyze your samples:
