@@ -2,7 +2,7 @@
 Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyse and compare the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output from several samples. Provided you have used `retaxdump` to populate `./taxdump` and you have each sample in one different subdirectory under the current one, you can put Recentrifuge to work with just the following line:
 
 ```
-~/recentrifuge/recentrifuge.py -l .
+~/recentrifuge/rcf -l .
 ``` 
 If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [[here|Installation#support-for-lmat-plasmids-classification]].
 
@@ -12,11 +12,11 @@ The above-stated solution is Recentrifuge LMAT automatic mode: it searches for d
 
 In case you want to be more specific about the place of the samples to be processed, you can specify the directory that contains the output files for each sample. So, if the samples _S1_, _S2_ and _S3_, for instance, are in the directories `./setA/S1`, `./setA/S2`, `./setB/S3`, respectively, the command would be:
 ```
-~/recentrifuge/recentrifuge.py -l ./setA/S1 -l ./setA/S2 -l ./setB/S3
+~/recentrifuge/rcf -l ./setA/S1 -l ./setA/S2 -l ./setB/S3
 ``` 
 Finally, if you happen to have several samples analyzed by LMAT in the same directory, you can select them one by one. For example, if the samples _S10_, _S11_ and _S12_ are together in the directory `./all_samples`, the command would be:
 ```
-~/recentrifuge/recentrifuge.py -l ./all_samples/S10 -l ./all_samples/S11 -l ./all_samples/S12  
+~/recentrifuge/rcf -l ./all_samples/S10 -l ./all_samples/S11 -l ./all_samples/S12  
 ``` 
 You can mix the two latter approaches, as Recentrifuge will detect if, for the LMAT output files to be parsed, you are selecting a whole directory or just a file prefix to be used inside a directory.
 
@@ -73,6 +73,6 @@ As a more complete example, to analyse the the [LMAT](https://computation.llnl.g
 the command would be:
 
 ```
-~/recentrifuge/recentrifuge.py -n /my/tax/dir -l ./CTRL -l ./A/X1 -l ./B/X2 -l ./C/X3 -l ./D/X4 -c 1 -y "-1.0" -x 131567 -x 7711 -e CMPLXCRUNCHER -o Xsamples.rcf.html
+~/recentrifuge/rcf -n /my/tax/dir -l ./CTRL -l ./A/X1 -l ./B/X2 -l ./C/X3 -l ./D/X4 -c 1 -y "-1.0" -x 131567 -x 7711 -e CMPLXCRUNCHER -o Xsamples.rcf.html
 ``` 
 The complete guide to the `recentrifuge` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
