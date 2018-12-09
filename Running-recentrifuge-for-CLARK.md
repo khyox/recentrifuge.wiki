@@ -1,11 +1,11 @@
 ## Quick start
 Suppose you have cloned the repo in `~/recentrifuge` and have used `retaxdump` to populate `./taxdump`. Now, you would like to analyze and compare the [CLARK-S](http://clark.cs.ucr.edu/) output from samples _S1_, _S2_ and _S3_. In this case, the command would be:
 ```
-~/recentrifuge/recentrifuge.py -k S1.csv -k S2.csv -k S3.csv
+~/recentrifuge/rcf -k S1.csv -k S2.csv -k S3.csv
 ``` 
 Often you have a dataset with a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_CLARK_outputs_dir`, you do that with the following line:
 ```
-~/recentrifuge/recentrifuge.py -k my_CLARK_outputs_dir
+~/recentrifuge/rcf -k my_CLARK_outputs_dir
 ``` 
 
 ## Details
@@ -58,6 +58,6 @@ Let's see a more complex example in detail. In order to analyze the [CLARK(S)](h
 
 the command would be:
 ```
-~/recentrifuge/recentrifuge.py -n /my/tax/dir -k CTRL1.csv -k CTRL2.csv -k X1.csv -k X2.csv -k X3.csv -c 2 -o Xsamples.rcf.html -s CLARK -y 0.3 -m 20 -w 10 -x 9606  
+~/recentrifuge/rcf -n /my/tax/dir -k CTRL1.csv -k CTRL2.csv -k X1.csv -k X2.csv -k X3.csv -c 2 -o Xsamples.rcf.html -s CLARK -y 0.3 -m 20 -w 10 -x 9606  
 ``` 
 The complete guide to the `recentrifuge` options and flag is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
