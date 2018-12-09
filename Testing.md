@@ -29,7 +29,7 @@ In this example, `remock` will read the taxa and abundances from a collection of
 The name of these files could be given to `remock` on a one-by-one basis, but for complex samples, it is more convenient just to pass a directory name to `remock`; `remock` will read all the `*.mck` files in the directory and generate the correspondent `*.out` (Centrifuge output) files. We will use the latter approach, and issue:
 
 ```
-~/recentrifuge/remock.py -m ~/recentrifuge/test/ -r 35 -g
+~/recentrifuge/remock -m ~/recentrifuge/test/ -r 35 -g
 ``` 
 After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debugging `-g` argument in the command line, for each file, `remock` will write to the console details about the data loaded:
 ```
@@ -50,7 +50,7 @@ In this case, `remock` will read the taxa and abundances from an excel file and 
 In this case, to ease the testing, the background colors of each taxon are related to the colors used in the debugging messages of the robust contamination removal algorithm. The name of the excel files is passed to `remock` using the `-x` argument:
 
 ```
-~/recentrifuge/remock.py -x ~/recentrifuge/test/mock.xlsx -r 35 -g
+~/recentrifuge/remock -x ~/recentrifuge/test/mock.xlsx -r 35 -g
 ```
 Again, after loading the NCBI nodes and names files and populating internal data structures, since the debugging `-g` argument is present in the command line, `remock` will detail the data loaded:
 ```
@@ -72,7 +72,7 @@ Generating ~/recentrifuge/test/smpl4.out file... 100000 reads OK!
 Recentrifuge keeps the relative path of the samples, which is convenient in large repositories of metagenomic datasets. In this case, we will obtain the results relative to the test path, so we move to the testing directory and issue the following commands: 
 ```
 cd ~/recentrifuge/test
-~/recentrifuge/recentrifuge.py -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -g
+~/recentrifuge/rcf -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -g
 ```
 
 The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will reduce it from 10 (the default value, as in LMAT) to 5. Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
