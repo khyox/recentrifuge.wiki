@@ -1,11 +1,11 @@
 ## Quick start
 Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyze and compare the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output from samples _S1_, _S2_ and _S3_, for instance. Provided you have already used `retaxdump` to populate `./taxdump`, the command would be:
 ```
-~/recentrifuge/recentrifuge.py -f S1.out -f S2.out -f S3.out
+~/recentrifuge/rcf -f S1.out -f S2.out -f S3.out
 ``` 
 Sometimes you have a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_outputs_dir`, you achieve that with the following line:
 ```
-~/recentrifuge/recentrifuge.py -f my_outputs_dir
+~/recentrifuge/rcf -f my_outputs_dir
 ``` 
 
 ## Details
@@ -45,7 +45,7 @@ Let's review a more complex example in depth: to analyze the [Centrifuge](http:/
 the command would be:
 
 ```
-~/recentrifuge/recentrifuge.py -n /my/tax/dir -c 1 -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
+~/recentrifuge/rcf -n /my/tax/dir -c 1 -f CTRL.nt_mhl30_k1_cf.out -f X1.nt_mhl30_k1_cf.out -f X2.nt_mhl30_k1_cf.out -f X3.nt_mhl30_k1_cf.out -x 7711 -x 12908 -x 28384 -o Xsamples.rcf.html
 ``` 
 
 The complete guide to the `recentrifuge` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
