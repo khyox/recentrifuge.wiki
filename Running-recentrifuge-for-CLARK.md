@@ -43,6 +43,8 @@ Recentrifuge also supports the following generic scoring schemes for CLARK, whic
 * **LOGLENGTH**: Logarithm (base 10) of the length score.
 * **NORMA**: This score is the normalized score SHEL / LENGTH, so it takes into account both the assignment quality and the length of the read. Very useful when both the score assignments and lengths are variable among the reads.
 
+For these three scoring schemes, the `minscore` parameter works for the calculated SHEL score of the read. So, for example, a minscore of 35 (indicated with the `-y 35` option) will filter the same reads independently of the scoring scheme selected among these three.
+
 ## Advanced example
 
 Let's see a more complex example in detail. In order to analyze the [CLARK(S)](http://clark.cs.ucr.edu/) output:
