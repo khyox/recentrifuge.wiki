@@ -2,7 +2,7 @@
 
 ### What?
 
-With Recentrifuge, researchers can analyze results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), and [CLARK](http://clark.cs.ucr.edu/) taxonomic classifiers using interactive charts with emphasis on the confidence level of the classifications. In addition to contamination-subtracted samples, Recentrifuge provides shared and exclusive taxa per sample, thus enabling robust contamination removal and comparative analysis in metagenomics.
+With Recentrifuge, researchers can analyze results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), [CLARK](http://clark.cs.ucr.edu/), [Kraken](http://ccb.jhu.edu/software/kraken2/index.shtml), and other taxonomic classifiers using interactive charts with emphasis on the confidence level of the classifications. In addition to contamination-subtracted samples, Recentrifuge provides shared and exclusive taxa per sample, thus enabling robust contamination removal and comparative analysis in metagenomics.
 
 ### How?
 
@@ -17,11 +17,13 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. Howev
 * For instructions about how to run the main Recentrifuge script:
   * if you have results from Centrifuge, please see [[running Recentrifuge for Centrifuge|Running-recentrifuge-for-Centrifuge]],
   * in case you have LMAT outputs, your choice is [[running Recentrifuge for LMAT|Running-recentrifuge-for-LMAT]],
-  * if you have CLARK(S) results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]].
+  * if you have CLARK(S) results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]],
+  * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]].
 
 ### Advanced topics
 * For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
 * For instructions about how to run the sequence extractor, please see [[running Rextract|Running rextract]].
+* For details about testing the different parts of the package, please enter [[testing|Testing]].
 
 This wiki also contains pages with some tips and tricks about Centrifuge:
 * To generate your updated _nt_ database, please check [[Centrifuge nt database|Centrifuge nt]].
