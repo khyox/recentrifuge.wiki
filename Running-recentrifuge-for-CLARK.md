@@ -1,18 +1,19 @@
 ## Quick start
-Suppose you have cloned the repo in `~/recentrifuge` and have used `retaxdump` to populate `./taxdump`. Now, you would like to analyze and compare the [CLARK-S](http://clark.cs.ucr.edu/) output from samples _S1_, _S2_ and _S3_. In this case, the command would be:
+Suppose you have cloned the repo in `~/recentrifuge` and have used `retaxdump` to populate `./taxdump`. Now, you would like to analyze and compare the [CLARK](http://clark.cs.ucr.edu/) **full-mode** output from samples _S1_, _S2_ and _S3_. In this case, the command would be:
 ```
-~/recentrifuge/rcf -k S1.csv -k S2.csv -k S3.csv
+~/recentrifuge/rcf -r S1.csv -r S2.csv -r S3.csv
 ``` 
 Often you have a dataset with a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_CLARK_outputs_dir`, you do that with the following line:
 ```
-~/recentrifuge/rcf -k my_CLARK_outputs_dir
+~/recentrifuge/rcf -r my_CLARK_outputs_dir
 ``` 
 
 ## Details
 ### File format
-Recentrifuge currently supports CLARK-S output, the spaced k-mers version of CLARK. As stated by the author, "this classifier requires a higher RAM usage than CLARK or CLARK-l, but it does offer a higher sensitivity than CLARK at the species level". 
+Recentrifuge currently supports **full-mode** output of CLARK, CLARK-l and CLARK-S, the spaced k-mers version of CLARK. As stated by the author, "_The full mode (i.e., `-m 0`) loads all discriminative k-mers in RAM and provides_
+_confidence score for all assignments. Thus, it offers high sensitivity._" 
 
-CLARK-S results are in CSV format with 8 columns, including various scoring indexes: hit counts, gamma, and confidence. Recentrifuge shows statistics about all these CLARK scores for every analyzed sample, for example:
+CLARK **full-mode** results are in CSV format with 8 columns, including various scoring indexes: hit counts, gamma, and confidence. Recentrifuge shows statistics about all these CLARK scores for every analyzed sample, for example:
 ```
 Loading output file Specimen_1.csv... OK!
   Seqs read: 20_183_483	[4.04 Gnt]
@@ -26,6 +27,7 @@ Loading output file Specimen_1.csv... OK!
 Building from raw data... Specimen_1 sample OK!
 Load elapsed time: 97 sec
 ```
+In order to analyze your CLARK results with Recentrifuge, please run your flavor of CLARK with the `-m 0` flag to select **full-mode**, thus enabling higher sensitivity and the scoring of the assignments needed by Recentrifuge to continuously evaluate the classifications confidence.
 
 ### Scoring schemes
 There are different options to score the reads classified by CLARK. Recentrifuge support the following specific scoring schemes for CLARK, which could be selected with the option _-s/--scoring_.:
@@ -52,7 +54,7 @@ Let's see a more complex example in detail. In order to analyze the [CLARK(S)](h
 * from samples X1 (file _X1.csv_), X2 (file _X2.csv_) and X3 (file _X3.csv_),
 * with two negative controls (files _CTRL1.csv_ and _CTRL2.csv_),
 * saving the output to _Xsamples.rcf.html_ file,
-* with the scoring referred to the confidence score per read (_CLARK_C_) calculated by CLARK-S,
+* with the scoring referred to the confidence score per read (_CLARK_C_) calculated by CLARK's **full-mode**,
 * filtering reads with 0.3 as a minimum value for such confidence, 
 * for the general samples (except negative controls), with 20 as the minimum number of reads assigned to one clade to avoid collapsing it to the parent clade,
 * with 10 for this last parameter but referred to the control samples,
@@ -60,6 +62,6 @@ Let's see a more complex example in detail. In order to analyze the [CLARK(S)](h
 
 the command would be:
 ```
-~/recentrifuge/rcf -n /my/tax/dir -k CTRL1.csv -k CTRL2.csv -k X1.csv -k X2.csv -k X3.csv -c 2 -o Xsamples.rcf.html -s CLARK -y 0.3 -m 20 -w 10 -x 9606  
+~/recentrifuge/rcf -n /my/tax/dir -r CTRL1.csv -r CTRL2.csv -r X1.csv -r X2.csv -r X3.csv -c 2 -o Xsamples.rcf.html -s CLARK -y 0.3 -m 20 -w 10 -x 9606
 ``` 
 The complete guide to the `recentrifuge` options and flag is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
