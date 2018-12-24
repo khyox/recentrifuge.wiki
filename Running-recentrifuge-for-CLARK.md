@@ -63,4 +63,4 @@ the command would be:
 ```
 rcf -n /my/tax/dir -r CTRL1.csv -r CTRL2.csv -r X1.csv -r X2.csv -r X3.csv -c 2 -o Xsamples.rcf.html -s CLARK_C -y 0.3 -m 10 -w 5 -x 9606
 ``` 
-The complete guide to the `recentrifuge` options and flag is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
+The complete guide to `rcf` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
