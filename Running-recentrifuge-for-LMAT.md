@@ -75,4 +75,4 @@ the command would be:
 ```
 ~/recentrifuge/rcf -n /my/tax/dir -l ./CTRL -l ./A/X1 -l ./B/X2 -l ./C/X3 -l ./D/X4 -c 1 -y "-1.0" -x 131567 -x 7711 -e CMPLXCRUNCHER -o Xsamples.rcf.html
 ``` 
-The complete guide to the `recentrifuge` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
+The complete guide to `rcf` options and flags is in the [[Recentrifuge command line page|Recentrifuge-command-line]]. 
