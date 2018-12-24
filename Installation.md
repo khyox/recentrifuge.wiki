@@ -29,7 +29,7 @@ In the cloning dir, execute `retaxdump.py`. It will download and unzip the requi
 
 ### 4. Testing (optional step)
 
-Please see detailed instructions about testing and validating your Recentrifuge installation [[here|Testing]].
+Recentrifuge development is tested by an automatic continuous integration system (check [Recentrifuge's Travis CI page](https://travis-ci.org/khyox/recentrifuge) for details). Please see comprehensive instructions about testing and validating your Recentrifuge installation [[here|Testing]].
 
 ### 5. Ready!
 
