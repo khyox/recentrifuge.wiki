@@ -10,9 +10,32 @@ In any other case, proceed to the next section.
 
 ## Requisites for generic support
 
-One of the cornerstones of Recentrifuge's robust approach is to consider and propagate the confidence level of taxonomic assignments throughout the analysis. A well-known principle in Physics says "every measurement with its uncertainty," and Recentrifuge honors this. The confidence level of a taxonomic assignment scores it, thus indicating us how reliable it is. If we don't have a score, we lack a direct quantitative measure of the reliability that any taxon is really present in our samples.
+One of the cornerstones of Recentrifuge's robust approach is to consider and propagate the confidence level of taxonomic assignments throughout the analysis. A well-known principle in Physics says "_every measurement with its uncertainty_," and Recentrifuge honors this. The confidence level of a taxonomic assignment scores it, thus indicating us how reliable it is. If we don't have a score, we lack a direct quantitative measure of the reliability that any taxon is really present in our samples.
 
 In practice, this means that Recentrifuge only supports data from taxonomic classifiers providing any kind of confidence level for their assignments. Beyond that, as Recentrifuge works on a read-by-read basis, it requires primary information available for each read analyzed.
+
+## Format for generic support
+
+### Overview
+
+Recentrifuge can parse files with comma-separated values (CSV), tab-separated values (TSV), or space-separated values (SSV), with a line per each sequenced read processed in a sample of the dataset. Per read/line Recentrifuge requires at least the following data:
+* The NCBI taxonomic identifier if the assignment is positive, or any code in case of unclassified read.
+* Any confidence level for the assignment.
+* The length of the read.
+
+### Details
+
+The format of the data files is passed to Recentrifuge using the `--format` command-line option followed by a string, such as in `--format "TYP:TSV, TID:2, LEN:4, SCO:5, UNC:0"`. The string is composed for the next comma-separed fields with 3 letters indicating the name of the field and the value of the field separated by a colon. The fields are:
+* The TYPe of file (TYP), and the accepted values are CSV, TSV or SSV.
+* The column number for the NCBI Taxonomic IDentifier (TID).
+* The column number for the LENngth (LEN) of the read.
+* The column number for the SCOre (SCO) given to the assignments.
+* The code in the TID column that indicated that a read is UNClassified (UNC).
+
+For the column numbers, the accepted values are positive integers, thus starting with 1.
+
+
+
 
 
 
