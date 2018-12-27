@@ -19,6 +19,7 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. Howev
   * in case you have LMAT outputs, your choice is [[running Recentrifuge for LMAT|Running-recentrifuge-for-LMAT]],
   * if you have CLARK(S) results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]],
   * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]].
+  * if you use any other taxonomic classifier, please see [[running Recentrifuge for a generic classifier|Running-recentrifuge-for-generic]].
 
 ### Advanced topics
 * For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
