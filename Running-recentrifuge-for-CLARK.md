@@ -30,7 +30,7 @@ Load elapsed time: 97 sec
 In order to analyze your CLARK results with Recentrifuge, please run your flavor of CLARK with the `-m 0` flag to select **full-mode**, thus enabling higher sensitivity and the scoring of the assignments needed by Recentrifuge to continuously evaluate the classifications confidence.
 
 ### Scoring schemes
-There are different options to score the reads classified by CLARK. Recentrifuge support the following specific scoring schemes for CLARK, which could be selected with the option _-s/--scoring_.:
+There are different options to score the reads classified by CLARK. Recentrifuge supports the following specific scoring schemes for CLARK, which could be selected with the option _-s/--scoring_.:
 
 * **SHEL** (_Single Hit Equivalent Length_): This is a score value in pair bases roughly equivalent to a single hit to the database. In CLARK, between the two assignments, this is the hit count score result of the top or the classified one, plus the default k-mer length (31). This is currently the default scoring scheme for CLARK data in Recentrifuge, but you will probably want to try also the following scoring schemes (`CLARK_C` and `CLARK_G`) for your datasets.
 * **CLARK_C**: This scoring scheme is not available for other classifiers. It takes the confidence score as the score for a read,  `conf=h1/(h1+h2)`, or `1-conf=h2/(h1+h2)` in case the majority of a read is not classified (1st assignment unclassified). If you use this scoring, you will probably want to filter to a minimum of 0.5 (`-y 0.5`) or beyond, as under 0.5 the assignments have very low confidence.
