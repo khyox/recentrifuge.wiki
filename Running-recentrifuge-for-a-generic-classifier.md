@@ -25,17 +25,53 @@ Recentrifuge can parse files with comma-separated values (CSV), tab-separated va
 
 ### Details
 
-The format of the data files is passed to Recentrifuge using the `--format` command-line option followed by a string, such as in `--format "TYP:TSV, TID:2, LEN:4, SCO:5, UNC:0"`. The string is composed for the next comma-separed fields with 3 letters indicating the name of the field and the value of the field separated by a colon. The fields are:
+The format of the data files is passed to Recentrifuge using the `--format` command-line option followed by a string, such as in `--format "TYP:TSV, TID:2, LEN:4, SCO:5, UNC:0"`. The string is composed for the next comma-separated fields with 3 letters indicating the name of the field and the value of the field separated by a colon. The fields are:
 * The TYPe of file (TYP), and the accepted values are CSV, TSV or SSV.
 * The column number for the NCBI Taxonomic IDentifier (TID).
 * The column number for the LENngth (LEN) of the read.
 * The column number for the SCOre (SCO) given to the assignments.
 * The code in the TID column that indicated that a read is UNClassified (UNC).
 
-For the column numbers, the accepted values are positive integers, thus starting with 1.
+For the column numbers, the accepted values are positive integers, thus starting with 1. The order of the fields in the format string is arbitrary. If there are repeated fields, Recentrifuge attends to the last value. Spaces around commas and colons in the format string are tolerated.
 
+When parsing the data files, Recentrifuge will remove double-quotes or spaces around the data, which is typically useful for some CSV formats.
 
+### Examples
 
+#### CSV files
 
+Example of TYPe of file CSV with data enclosed in double-quotes and header, Taxonomic IDs in the 3rd col, LENgth of reads in the 2nd col, SCOre of assignments in the 4th col, and the UNClassified code is `NA`. File head:
 
+```
+#label,length,taxid,score,read-type
+"read01","200","9606","30","paired-end"
+"read02","200","9606","31","paired-end"
+"read03","200","9606","32","paired-end"
+"read12","200","NA","-","paired-end"
+```
+The correspondent format string is `TYP:CSV,TID:3,LEN:2,SCO:4,UNC:NA` or equivalent (for instance, the string `UNC: NA, TYP: csv, LEN: 2, TID: 3, SCO: 4` is equivalent).
 
+#### TSV files
+
+Example of TYPe of file TSV with no header, Taxonomic IDs in the 2nd col, LENgth of reads in the 4th col, SCOre of assignments in the 5th col, and the UNClassified code is `0`. File head:
+
+```
+RR01	9606	SEQEX2	111	50
+RR02	9606	SEQEX2	111	51
+RR03	0	SEQEX2	150	-
+RR04	9606	SEQEX2	111	52
+```
+The correspondent format string is `TYP:TSV,TID:2,LEN:4,SCO:5,UNC:0` or equivalent.
+
+#### SSV files
+
+Example of TYPe of file SSV with header, Taxonomic IDs in the 2nd col, LENgth of reads in the 4th col, SCOre of assignments in the 5th col, and the UNClassified code is `*`. File head:
+
+```
+label tid sequencer len score
+READ01 9606 NANOPORE 1589 50
+READ02 * - 244 -
+READ03 9606 NANOPORE 2106 51
+READ04 9606 NANOPORE 849 52
+```
+The correspondent format string is `TYP:ssv,TID:2,LEN:4,SCO:5,UNC:*` or equivalent.
