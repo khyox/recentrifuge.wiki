@@ -13,7 +13,7 @@ rcf -k my_Kraken_outputs_dir
 Recentrifuge supports Kraken version 1 and version 2 output for both single- and paired-end datasets. If you use the `-k` option to indicate a directory with the samples instead of individual samples, Recentrifuge will suppose that the Kraken samples are those files there ending with `.krk`. Please rename your samples ending with `.krk` if you plan to use the Recentrifuge autodetection of Kraken samples in a directory.
 
 ### Scoring schemes
-There are different options to score the reads classified by Kraken. Recentrifuge support the following specific scoring schemes for Kraken, which could be selected with the option _-s/--scoring_.:
+There are different options to score the reads classified by Kraken. Recentrifuge supports the following specific scoring schemes for Kraken, which could be selected with the option _-s/--scoring_.:
 
 * **SHEL** (_Single Hit Equivalent Length_): This is a score value in pair bases roughly equivalent to a single hit to the database. In Kraken, this is calculated as the k-mer hit count of the top assignment, plus the default k-mer length in Kraken (35).
 * **KRAKEN**: This scoring scheme is only available for this classifier. It divides the k-mer hit count of the top assignment by the total k-mers in the read and multiplies the result by 100 to give a percentage of coverage (the fraction of the read k-mers covered by k-mers belonging to the read final assignment). This is the default scoring scheme for Kraken samples, and it supports the mixing of samples with different read length.
