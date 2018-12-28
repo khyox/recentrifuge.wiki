@@ -1,9 +1,16 @@
 ## Introduction
-The test dataset included with Recentrifuge is designed to efficiently check and challenge various algorithms in the code, such as the robust contamination removal and the comparative metagenomics analysis. This dataset will also trigger crossover contamination detection and removal. The results of the testing are straightforwardly interpreted. We encourage you to play with this procedure as we consider it is a good approach to get a deep insight into Recentrifuge's novel methods. Additionally, these steps are also useful for preparing lists of known contaminants (like a list of laboratory contaminants) for Recentrifuge to be aware.
+Recentrifuge includes an automatic testing utility called `retest` that tests other components of the package: `retaxdump`, `remock`, and recentrifuge (`rcf`). The test dataset included with Recentrifuge is designed to efficiently check and challenge various algorithms in the code, such as the robust contamination removal and the comparative metagenomics analysis. This dataset will also trigger crossover contamination detection and removal. The results of the testing are straightforwardly interpreted.
 
-## Step-by-step procedure
+## Automatic testing procedure
+
+TBD
+
+## Advanced: Step-by-step manual procedure
+
+Beyond `retest`, we encourage you to play with this manual procedure as we consider it is a good approach to get a deep insight into Recentrifuge's novel methods. Additionally, these steps are also useful for preparing lists of known contaminants (like a list of laboratory contaminants) for Recentrifuge to be aware.
+
 ### Prerequisites
-Let's start taking for granted that you have installed the code in `~/recentrifuge`, you have already used `retaxdump` to populate `./taxdump` and now you would like to test Recentrifuge. We will use `remock` to generate the test samples with desired taxa and abundances, as previously determined.
+Let's start taking for granted that you have installed the code in `~/recentrifuge`, you have already used `retaxdump` to populate `./taxdump` and now you would like to test Recentrifuge. We will use `remock` to generate the test samples with desired taxa and abundances, as previously determined. For this manual procedure, we will no be using `retest`, the script that automatically tests Recentrifuge modules (see above).
 
 ### Executing Remock
 `Remock` works in two separate modes of input and two distinct modes of generating datasets, for a total of four different combined modes. The inputs could be either a text file per sample belonging to the dataset or an excel with the complete information for the dataset. The generation of the dataset can be with a random score or based on a specific file (a Centrifuge output file). Now, we will detail the two modes of `remock` covering random score generation. Test datasets are available as both text files and an excel file. 
@@ -29,9 +36,9 @@ In this example, `remock` will read the taxa and abundances from a collection of
 The name of these files could be given to `remock` on a one-by-one basis, but for complex samples, it is more convenient just to pass a directory name to `remock`; `remock` will read all the `*.mck` files in the directory and generate the correspondent `*.out` (Centrifuge output) files. We will use the latter approach, and issue:
 
 ```
-~/recentrifuge/remock -m ~/recentrifuge/test/ -r 35 -g
+~/recentrifuge/remock -m ~/recentrifuge/test/ -r 35 -d
 ``` 
-After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debugging `-g` argument in the command line, for each file, `remock` will write to the console details about the data loaded:
+After loading the NCBI nodes and names files and populating internal data structures, `remock` will list and load the different mock files found in the directory provided after the `-m` argument. With the debugging `-d` argument in the command line, for each file, `remock` will write to the console details about the data loaded:
 ```
 Processing ~/recentrifuge/test/ctrl1.mck file:
 600 	reads for taxid	 9606 	( Homo sapiens )
@@ -50,9 +57,9 @@ In this case, `remock` will read the taxa and abundances from an excel file and 
 In this case, to ease the testing, the background colors of each taxon are related to the colors used in the debugging messages of the robust contamination removal algorithm. The name of the excel files is passed to `remock` using the `-x` argument:
 
 ```
-~/recentrifuge/remock -x ~/recentrifuge/test/mock.xlsx -r 35 -g
+~/recentrifuge/remock -x ~/recentrifuge/test/mock.xlsx -r 35 -d
 ```
-Again, after loading the NCBI nodes and names files and populating internal data structures, since the debugging `-g` argument is present in the command line, `remock` will detail the data loaded:
+Again, after loading the NCBI nodes and names files and populating internal data structures, since the debugging `-d` argument is present in the command line, `remock` will detail the data loaded:
 ```
           ctrl1  ctrl2  ctrl3  smpl1  smpl2  smpl3  smpl4
 TAXID
@@ -72,21 +79,21 @@ Generating ~/recentrifuge/test/smpl4.out file... 100000 reads OK!
 Recentrifuge keeps the relative path of the samples, which is convenient in large repositories of metagenomic datasets. In this case, we will obtain the results relative to the test path, so we move to the testing directory and issue the following commands: 
 ```
 cd ~/recentrifuge/test
-~/recentrifuge/rcf -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -g
+~/recentrifuge/rcf -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -d
 ```
 
-The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will reduce it from 10 (the default value, as in LMAT) to 5. Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
+The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will use the default value for this dataset size (5). Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
 
-### Validation
-The execution of Recentrifuge with the above command generates an HTML file (`myTEST.rcf.html`), an excel file (`myTEST.rcf.xlsx`), and detailed console output. The validation of the results is achieved, either:
+### Manual validation
+The execution of Recentrifuge with the above command generates an HTML file (`myTEST.rcf.html`), an excel file (`myTEST.rcf.xlsx`), and detailed console output. The automatic validation of the results is performed by `retest` but, in this case, the manual validation of the results is achieved, either:
 * Interactively, loading the HTML file in a javascript-enabled browser, and comparing the results in the hierarchical pie plots with [the validation HTML file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.html),
 * Numerically, loading the excel file in a spreadsheet program and comparing with the results contained in the
  [the validation Excel file](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.xlsx),
-* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-g` argument should be present in the command line, so that `recentrifuge` will print details and debugging information. Please see the next subsection for hints to understand and validate the detailed output of the robust contamination removal algorithm.
+* Procedurally, by directly comparing the console output to the [the validation console output](https://github.com/khyox/recentrifuge/blob/master/test/TEST.rcf.txt). For this to be feasible, the `-d` argument should be present in the command line, so that `rcf` will print details and debugging information. Please see the next subsection for hints to understand and validate the detailed output of the robust contamination removal algorithm.
 
 ## Understanding the messages of the robust contamination removal algorithm
 ### Format and meaning of the messages
-The `-g` in the `recentrifuge` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information can include the type of contaminant, the values of the thresholds of the crossover tests (`lims`), the relative frequency of the taxon in each sample of the study (`relfrec`), and the detection of crossovers with the source samples, if any. 
+The `-d` in the `rcf` command line triggers detailed output and debugging information to the console. This is also true for the contamination removal algorithm, which prints details for the specific taxa selected as contaminants. For each taxon, this information can include the type of contaminant, the values of the thresholds of the crossover tests (`lims`), the relative frequency of the taxon in each sample of the study (`relfrec`), and the detection of crossovers with the source samples, if any. 
 
 In text consoles supporting color, the output is colored with different meanings, for example, the name of the taxon is colored according to the type of contaminant. The colors, types of contaminants and rules are the following:
 [[https://github.com/khyox/rcf-aux/blob/master/type_contam.gif|alt=Types of contaminants and rules]]
@@ -102,9 +109,9 @@ The two values after `lims` are the limits imposed on the taxon relative frequen
 
 Please see the Recentrifuge paper for a detailed discussion of the robust contamination removal algorithm, including the crossover check.
 
-### Application to the test dataset
+### Application to an example of test dataset
 
-In our test dataset, for the case of the taxonomic level of "species" we have:
+In the legacy test dataset for manual validation, for the case of the taxonomic level of "species" we had:
 ```
 Analysis for taxonomic rank "species":
    (...)
@@ -122,10 +129,10 @@ crossover:	 2208 Methanosarcina barkeri lims: [0.0009]<[0.06] relfreq: [6e-05, 0
 just-ctrl:	 4577 Zea mays relfreq: [0.0005, 0.0005, 0.0005][0, 0, 0, 0] 
 severe: 	 1747 Cutibacterium acnes relfreq: [0.005, 0.3, 0.0005][0.1, 0.1, 0.1, 0.1] 
 ```
-In a console supporting color, the output is colored:
+In a console supporting color, the output was colored:
 [[https://github.com/khyox/rcf-aux/blob/master/robConRem_output.gif|alt=Some messages of the robust contamination removal algorithm]]
 
-The taxa and colors of the detected contaminants should match the ones in the excel file of the test dataset, so we finally have:
+The taxa and colors of the detected contaminants should match the ones in the excel file of the test dataset, so we finally had:
 * Critical contamination (in red): _Homo sapiens_.
 * Severe contamination (in yellow): _Cutibacterium acnes_
 * Mild contamination (in blue): _Escherichia coli_ and _Pan troglodites_ 
