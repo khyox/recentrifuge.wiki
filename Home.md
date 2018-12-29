@@ -1,4 +1,8 @@
-## Welcome to the Recentrifuge wiki!
+<p align="center">
+<img src="https://raw.githubusercontent.com/khyox/rcf-aux/master/RCFdocs.png" alt="Recentrifuge documentation" width="750px"/></p> 
+
+***
+
 
 ### What?
 
