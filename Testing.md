@@ -1,9 +1,11 @@
 ## Introduction
-Recentrifuge includes an automatic testing utility called `retest` that tests other components of the package: `retaxdump`, `remock`, and recentrifuge (`rcf`). The test dataset included with Recentrifuge is designed to efficiently check and challenge various algorithms in the code, such as the robust contamination removal and the comparative metagenomics analysis. This dataset will also trigger crossover contamination detection and removal. The results of the testing are straightforwardly interpreted.
+Recentrifuge includes an automatic testing utility called `retest` that tests the other components of the package: `retaxdump`, `remock`, recentrifuge (`rcf`), and `rextract`. The test dataset included with Recentrifuge is designed to efficiently check and challenge various algorithms in the code, such as the robust contamination removal and the comparative metagenomics analysis. This dataset also triggers crossover contamination detection and removal. The results of the testing are straightforwardly interpreted.
 
 ## Automatic testing procedure
 
-TBD
+<p align="center">
+  <a href="https://rawgit.com/khyox/rcf-aux/master/retest_flowchart.png" target="_blank">
+    <img src="https://raw.githubusercontent.com/khyox/rcf-aux/master/retest_flowchart.png" alt="Flowchart of Recentrifuge retest" width="768px"/></a></p>
 
 ## Advanced: Step-by-step manual procedure
 
