@@ -27,7 +27,7 @@ Beyond the testing of every component of Recentrifuge, `retest` analyzes the per
 <br><img src="https://raw.githubusercontent.com/khyox/rcf-aux/master/TEST.rcf.png" alt="Flowchart of Recentrifuge retest" width="750px"/>
 <br></p>
 
-The top row of the figure shows the abundance histogram for some taxa in the dataset (7 raw samples: 4 samples plus 3 negative control samples) before the robust contamination removal algorithm goes into action. The bottom row shows the results after the algorithm intervention. Native taxa are colored green and crossover contaminants are colored in purple. The complete color code is detailed below, in the section ["Understanding the messages of the robust contamination removal algorithm"](https://github.com/khyox/recentrifuge/wiki/Testing#understanding-the-messages-of-the-robust-contamination-removal-algorithm).  
+The top row of the figure shows the abundance histogram for some taxa in the dataset (7 raw samples: 4 samples plus 3 negative control samples) before the robust contamination removal algorithm goes into action. The bottom row shows the results after the algorithm intervention. Native taxa are green-colored, and crossover contaminants are colored in purple. The complete color code is detailed below, in the section ["Understanding the messages of the robust contamination removal algorithm"](https://github.com/khyox/recentrifuge/wiki/Testing#understanding-the-messages-of-the-robust-contamination-removal-algorithm).  
 
 ### Optional advanced procedures
 
