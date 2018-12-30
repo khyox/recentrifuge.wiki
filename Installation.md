@@ -25,7 +25,7 @@ $ pip install pandas openpyxl xlrd matplotlib
 
 ### 3. Getting the databases
 
-In the cloning dir, execute `retaxdump.py`. It will download and unzip the required local databases from NCBI servers under the subdirectory `taxdump`. For LMAT plasmids support please read [this](#support-for-lmat-plasmids-classification).
+In the cloning dir, execute `retaxdump.py`. It will download and unzip the required local databases from NCBI servers under the subdirectory `taxdump`. For the importance of keeping the NCBI database updated, please check [this](https://github.com/khyox/recentrifuge/wiki/Troubleshooting#mismatch-between-ncbi-database-versions). For LMAT plasmids support, please read [this](#support-for-lmat-plasmids-classification).
 
 ### 4. Testing (optional step)
 
