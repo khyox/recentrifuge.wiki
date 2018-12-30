@@ -36,8 +36,9 @@ Recentrifuge development is tested by an automatic continuous integration system
 At this point, **Recentrifuge is ready** to analyze your samples:
   * if you have results from Centrifuge, please see [[running Recentrifuge for Centrifuge|Running-recentrifuge-for-Centrifuge]],
   * in case you have LMAT outputs, your choice is [[running Recentrifuge for LMAT|Running-recentrifuge-for-LMAT]],
-  * if you have CLARK results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]].
-  * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]].
+  * if you have CLARK results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]],
+  * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]],
+  * if you use any other taxonomic classifier, please see [[running Recentrifuge for a generic classifier|Running-recentrifuge-for-a-generic-classifier]].
 
 ### 6. Interactive visualization of Recentrifuge results
 
