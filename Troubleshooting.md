@@ -23,3 +23,7 @@ S008_B1_MPV sample OK!
 In this particular case, the first three taxonomic identifiers were merged into other taxids recently, during the previous months. The last one is currently unknown for the NCBI taxonomic database (as of Dec 30, 2018). Those taxids affected a tiny fraction of the reads, but they sometimes could represent organisms critical to the results. 
 
 In summary, our recommendation is to keep both databases updated and use the debug flag (`-d`) in Recentrifuge (`rcf`) to clear up doubts.
+
+## Issues with LMAT plasmids
+
+If you add the file `plasmid.names.txt` to the `taxdump` directory as detailed [[here|Installation#support-for-lmat-plasmids-classification]] in order to include LMAT plasmids classifications in your results, Recentrifuge will detect and parse it. Typically, Recentrifuge performs a sanity check for inconsistencies in the plasmid data and outputs a summary with the relevant information. If you have issues with the LMAT plasmids, please enable the debugging flag is active (`-g`) to `rcf`, since then Recentrifuge will give details. Please see the subsection [["More about plasmids"|Running-recentrifuge-for-LMAT#more-about-plasmids]] for more information.
