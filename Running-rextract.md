@@ -4,16 +4,19 @@ Rextract cherry-picks reads in the fastq input files in accordance with [Centrif
 ~/recentrifuge/rextract -f S1.out -i 1117 -1 S1_R1.fastq -2 S1_R2.fastq
 ``` 
 ## Details
-The layout of the Rextract (`rextract`) command (ver. 0.4) is:
+The layout of the Rextract (`rextract`) command (ver. 0.27) is:
 ```
-usage: rextract [-h] [-V] -f FILE [-l NUMBER] [-m NUMBER] [-n PATH] [-i TAXID]
-                [-x TAXID] [-y NUMBER] (-q FILE | -1 FILE) [-2 FILE]
+usage: rextract [-h] [-V] [-d] -f FILE [-l NUMBER] [-m NUMBER] [-n PATH]
+                [-i TAXID] [-x TAXID] [-y NUMBER] (-q FILE | -1 FILE)
+                [-2 FILE]
 ```
 with the following optional arguments:
 
 ```
   -h, --help            show this help message and exit
   -V, --version         show program's version number and exit
+  -d, --debug           increase output verbosity and perform additional
+                        checks
   -f FILE, --file FILE  Centrifuge output file.
   -l NUMBER, --limit NUMBER
                         Limit of FASTQ reads to extract. Default: no limit
