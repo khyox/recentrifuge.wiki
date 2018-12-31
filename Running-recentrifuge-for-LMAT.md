@@ -58,7 +58,7 @@ Plasmid parent taxid ERROR! Taxid=2521 and parent=2521.
 ```
 
 ### Scoring scheme
-Recentrifuge supports the specific scoring scheme of LMAT, which is the default and only choice for LMAT outputs. The `minscore` parameter works for the final LMAT score of the read. LMAT classification scores between 0 and -1 are considered not very reliable, and under -1 the classifications should be used with caution. 
+Recentrifuge supports the specific scoring scheme of `LMAT`, which is the default and only choice for LMAT outputs. The `minscore` parameter works for the final LMAT score of the read. LMAT classification scores between 0 and -1 are considered not very reliable, and under -1 the classifications should be used with caution. 
 
 ## Advanced example
 As a more complete example, to analyse the the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output:
