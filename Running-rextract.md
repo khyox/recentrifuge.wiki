@@ -4,7 +4,7 @@ Rextract cherry-picks reads in the fastq input files in accordance with [Centrif
 ~/recentrifuge/rextract -f S1.out -i 1117 -1 S1_R1.fastq -2 S1_R2.fastq
 ``` 
 ## Details
-The layout of the Rextract (`rextract`) command (ver. 0.27) is:
+The layout of the Rextract (`rextract`) command (ver. 0.28) is:
 ```
 usage: rextract [-h] [-V] [-d] -f FILE [-l NUMBER] [-m NUMBER] [-n PATH]
                 [-i TAXID] [-x TAXID] [-y NUMBER] (-q FILE | -1 FILE)
