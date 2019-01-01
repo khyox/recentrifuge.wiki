@@ -4,7 +4,7 @@ This page includes topics of interest in case of issues or suspected troubles in
 
 The mismatch of the versions of the NCBI database between Recentrifuge and the taxonomic classification engine is not usually a big problem, as long as the Recentrifuge database is more recent and the one used by the classifier is not very old.
 
-* If the taxonomic classification engine uses a newer database, Recentrifuge could miss some new taxids (taxonomic identifiers). Please, use `retaxdump` regularly to keep an updated version of the NCBI taxonomic database used by Recentrifuge. 
+* If the taxonomic classification engine uses a newer database, Recentrifuge could miss some new taxids (taxonomic identifiers, aka TaxIDs). Please, use `retaxdump` regularly to keep an updated version of the NCBI taxonomic database used by Recentrifuge. 
 
 * If the taxonomic classifier uses an old NCBI database, Recentrifuge could miss some obsolete or merged taxonomic identifiers. Please keep the NCBI taxonomic database used by your classification engine updated, since the database is evolving rapidly. If your data is old, you may benefit from reanalyzing your dataset with updated database and software releases.
 
@@ -28,17 +28,37 @@ In summary, our recommendation is to keep both databases updated and use the deb
 
 ## Number of total accumulated reads is less than the accepted reads
 
-The number of total accumulated reads (those counts shown for "root" in a sample by Recentrifuge) can be less than the number of accepted reads.  Recentrifuge gives info about this situation:
+The number of total accumulated reads (those counts shown for "root" in a sample by Recentrifuge) can be less than the number of accepted reads. Recentrifuge gives information about this situation:
 ```
   Check for more seqs lost ([in/ex]clude affects)... 
   Info: 902451 additional seqs discarded (83.560% of accepted)
 ```
 
-On the other hand, if the values are the same, the message is:
+On the other hand, if the values are the same, the message is simply:
 ```
   Check for more seqs lost ([in/ex]clude affects)... OK!
 ```
-The main reason for the mismatch between the number of total accumulated reads and accepted reads is the use of exclusion (`-x` flag) or inclusion (`-i` flag) in `rcf`. 
+The main reason for the mismatch between the number of total accumulated reads and accepted reads is the use of exclusion (`-x` option) or inclusion (`-i` option) lists in `rcf`, especially if the number of discarded sequences is high. Another reason could be the (undesirable) presence of orphan taxids (see the previous section [[here|Troubleshooting#mismatch-between-ncbi-database-versions]]). In any case, you can get further details running Recentrifuge with the debugging flag `-d` enabled.
+
+## Where have those taxa with scarce reads assigned gone?
+
+In the taxonomic tree built for each sample, a taxon with a number of assigned reads below the threshold of `mintaxa` is "folded" in the parent taxon, which then combines its counts and scores with those of the child. This algorithm is a kind of high-frequency noise filter to prevent background noise, such as the produced by random sequencing errors or misclassification statistical noise. This noise is seen as an overdispersion of reads in the space of the taxids, in other words, an overestimation of the number of taxa present in the samples due to relatively low quantities of reads assigned to many taxids. 
+
+If you don't use exclusion (`-x` option) or inclusion (`-i` option) lists in `rcf`, you can get details about the "tree folding" of the taxa placed on the leaves of the taxonomic tree by enabling the debugging flag (`-d` or `--debug`). For example, using the same CLARK example as in subsections above:
+```
+  Assess accumulation due to "folding the tree"...
+  Info: Folded taxid 146923 (Streptomyces parvulus) with 1 original seqs
+  Info: Folded taxid 78258 (Parascardovia denticolens) with 2 original seqs
+  Info: Folded taxid 28095 (Burkholderia gladioli) with 3 original seqs
+  Info: Folded taxid 585 (Proteus vulgaris) with 2 original seqs
+  (...)
+  Info: Folded TaxID 860 (Fusobacterium periodonticum) with 1 original seqs
+  Info: Folded TaxID 2005460 (Chondrocystis sp. NIES-4102) with 1 original seqs
+  Info: Folded TaxID 194424 (Sulfurospirillum halorespirans) with 1 original seqs
+  INFO: 1313 TaxIDs folded (83.31% of TAF —TaxIDs after filtering—)
+  INFO: Final assigned TaxIDs: 579 (reduced to 36.74% of number of TAF)
+```
+So, there were a lot of taxids with a low number of assigned reads, in other words, a lot of dispersion of scarce reads in taxids. The 83.31% of the TaxIDs with reads assigned after filtering were "folded," so their reads were accumulated into their parents and so forth, until the `mintaxa` threshold was satisfied. Finally, the number of TaxIDs with reads assigned was reduced to a 36.74% of the number of TaxIDs after filtering (a value that could be lower than the initial number of TaxIDs in the sample because of the score filter applied when parsing the sample data).
 
 ## Issues with LMAT plasmids
 
