@@ -1,6 +1,6 @@
 ## Command layout
 
-The layout of the Recentrifuge (`rcf`) command (ver. 0.27) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 0.28) is:
 ```
 usage: rcf [-h] [-V] [-n PATH] [--format GENERIC_FORMAT]
            (-f FILE | -g FILE | -l FILE | -r FILE | -k FILE) [-o FILE]
