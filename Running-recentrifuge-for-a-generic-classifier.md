@@ -28,13 +28,13 @@ Recentrifuge can parse files with comma-separated values (CSV), tab-separated va
 The format of the data files is passed to Recentrifuge using the `--format` command-line option followed by a string, such as in `--format "TYP:TSV, TID:2, LEN:4, SCO:5, UNC:0"`. The string is composed for the next comma-separated fields with 3 letters indicating the name of the field and the value of the field separated by a colon. The fields are:
 * The TYPe of file (TYP), and the accepted values are CSV, TSV or SSV.
 * The column number for the NCBI Taxonomic IDentifier (TID).
-* The column number for the LENngth (LEN) of the read in nucleotides, as an integer number.
+* The column number for the LENgth (LEN) of the read in nucleotides, as an integer number.
 * The column number for the SCOre (SCO) given to the assignments, which could be an integer or a real number.
 * The code in the TID column that indicated that a read is UNClassified (UNC).
 
 For the column numbers, the accepted values are positive integers, thus starting with 1. The order of the fields in the format string is arbitrary. If there are repeated fields, Recentrifuge attends to the last value. Spaces around commas and colons in the format string are tolerated.
 
-When parsing the data files, Recentrifuge will remove double-quotes or spaces around the data, which is typically useful for some CSV formats. The values for the LENghth of reads are expected to be integers with the read length in nucleotides, while the SCOres given to the assignments can be integers or real numbers, even negative (as in LMAT). In any case, Recentrifuge assumes that lower values of score indicate lower confidence in the assignments. 
+When parsing the data files, Recentrifuge will remove double-quotes or spaces around the data, which is typically useful for some CSV formats. The values for the LENgth of reads are expected to be integers with the read length in nucleotides, while the SCOres given to the assignments can be integers or real numbers, even negative (as in LMAT). In any case, Recentrifuge assumes that lower values of score indicate lower confidence in the assignments. 
 
 ### Examples
 
@@ -101,7 +101,7 @@ For all these scoring schemes, the `minscore` parameter works for the direct sco
 
 Let's see a more complex example in detail. In order to analyze the generic output:
 * with the taxonomy files downloaded to /my/tax/dir,
-* of a taxonomic classifier of nanopore sequences with the SSV format of the example above
+* of a taxonomic classifier of nanopore sequences with the SSV format of the example above,
 * from samples X1 (file _X1.nnp_), X2 (file _X2.nnp_) and X3 (file _X3.nnp_),
 * with two negative controls (files _CTRL1.nnp_ and _CTRL2.nnp_),
 * saving the output to _nanoporeXsamples.rcf.html_ file,
