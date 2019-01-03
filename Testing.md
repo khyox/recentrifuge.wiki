@@ -47,7 +47,7 @@ Additionally, `retest` includes some advanced procedures to obtain some graphics
 
 In `retest`:
 * If the `-d` or `--debug` flag is enabled, `retest` produces a more verbose output.
-* If the '-i' or '--ignore' option is active, the code continues testing even if errors arise.
+* If the `-i` or `--ignore` option is active, the code continues testing even if errors arise.
 * If the `-l` or `--local` flag is enabled, `retest` checks the Recentrifuge scripts in the local directory (instead of the pip installed ones).
 
 ### Test used for continuous integration (CI)
