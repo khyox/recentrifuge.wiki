@@ -1,8 +1,10 @@
 ## Quick start
-Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyze and compare the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output from samples _S1_, _S2_ and _S3_, for instance. Provided you have already used `retaxdump` to populate `./taxdump`, the command would be:
+Let's suppose you have installed Recentrifuge with `pip` or cloned the repo in `~/recentrifuge`, and you would like to analyze and compare the [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) output from samples _S1_, _S2_ and _S3_, for instance. Provided you have already used `retaxdump` to populate `./taxdump`, the command would be:
 ```
 ~/recentrifuge/rcf -f S1.out -f S2.out -f S3.out
 ``` 
+where you should exclude the `~/recentrifuge/` part for `pip` installations in this and future command-lines. 
+
 Sometimes you have a lot of samples and you just want to "recentrifuge" all of them. If they are in the directory `my_outputs_dir`, you achieve that with the following line:
 ```
 ~/recentrifuge/rcf -f my_outputs_dir
