@@ -1,9 +1,11 @@
 ## Quick start
-Let's suppose you have cloned the repo in `~/recentrifuge` and you would like to analyse and compare the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output from several samples. Provided you have used `retaxdump` to populate `./taxdump` and you have each sample in one different subdirectory under the current one, you can put Recentrifuge to work with just the following line:
+Let's suppose you have installed Recentrifuge with `pip` or cloned the repo in `~/recentrifuge`, and you would like to analyze and compare the [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit) output from several samples. Provided you have used `retaxdump` to populate `./taxdump` and you have each sample in one different subdirectory under the current one, you can put Recentrifuge to work with just the following line:
 
 ```
 ~/recentrifuge/rcf -l .
 ``` 
+where you should exclude the `~/recentrifuge/` part for `pip` installations in this and future command-lines. 
+
 If you would like to include LMAT plasmids classifications in your results, please add the LMAT file `plasmid.names.txt` to the `taxdump` directory as detailed [[here|Installation#support-for-lmat-plasmids-classification]].
 
 ## Details
