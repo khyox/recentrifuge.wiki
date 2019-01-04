@@ -58,6 +58,23 @@ Recentrifuge uses Travis CI to ensure that any new change or improvement in the 
 ./retest -d -l -r
 ```
 
+## The mock community
+
+The following figure details the design of the mock community, which has been carefully devised to challenge the robust contamination removal algorithm of Recentrifuge.
+
+<p align="center">
+<br>
+  <a href="https://rawgit.com/khyox/rcf-aux/master/mockdataset.png" target="_blank">
+    <img src="https://raw.githubusercontent.com/khyox/rcf-aux/master/mockdataset.png" alt="The mock community of Recentrifuge" width="750px"/></a>
+<br></p>
+
+The community contains diverse contaminant and native taxa. The role is indicated by a characteristic background color as shown in the legend of the figure. That color code is also observed by the detailed output of the robust contamination removal algorithm. Red, yellow and navy blue indicate, respectively, critical, severe, and mild contaminants. A purple background indicates crossover contaminants (those contaminating the samples except the source sample, where they are native). A green background characterizes native taxa, while the grey one stands for other contaminants. Spread over different orders of magnitude, the abundances are fine-tuned to challenge Recentrifuge algorithms and easily detect any problem during the testing. The black rectangle in the figure surrounds an area covering all the control samples and some native taxa spiked by low abundancies to simulate statistical noise in negative control samples such as low-frequency misclassifications and sequencing errors. 
+
+The taxa of the mock community cover the different domains of life and are mainly located at the taxonomic level of species or below, but there are also taxa belonging to other more general levels. Some taxa are intentionally introduced together to check Recentrifuge performance under difficult conditions. For instance, two strains of the archaea _Methanobacterium formicicum_ were introduced: one native to the samples (_M. formicicum_ DSM 3637) and another a contaminant (_M. formicicum_ JCM 10132). 
+
+`Retest` triggers the parsing of the data shown in the figure by `remock` to create the mock dataset that `rcf` analyzes during its testing stage. 
+
+
 ## Advanced: Step-by-step manual procedure
 
 Beyond `retest`, we encourage you to play with this manual procedure as we consider it is a good approach to get a deep insight into Recentrifuge's novel methods. Additionally, these steps are also useful for preparing lists of known contaminants (like a list of laboratory contaminants) for Recentrifuge to be aware.
