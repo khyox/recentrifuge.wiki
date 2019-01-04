@@ -68,7 +68,7 @@ Let's start taking for granted that you have installed the code in `~/recentrifu
 ### Executing Remock
 `Remock` works in two separate modes of input and two distinct modes of generating datasets, for a total of four different combined modes. The inputs could be either a text file per sample belonging to the dataset or an excel with the complete information for the dataset. The generation of the dataset can be with a random score or based on a specific file (a Centrifuge output file). Now, we will detail the two modes of `remock` covering random score generation. Test datasets are available as both text files and an excel file. 
 
-**NOTE**: Although either option works to perform this step of the testing, for the sake of compactness, we will continue the testing procedure with the dataset contained in the excel file.
+**NOTE**: Although either option works to perform this step of the testing, for the sake of compactness, we will continue the testing procedure with the dataset contained in the excel file ([[see subsection below |Testing#an-excel-with-all-the-samples]] for proceeding with the recommended next step in this manual procedure).
 
 #### A text file per sample
 In this example, `remock` will read the taxa and abundances from a collection of text files and use a random score generated with a minimum hit length (MHL) of 35. The text files should have an NCBI taxid, one per line, and its absolute abundance (counts) separated from the taxid by a tabulator. Comments are allowed with `#` at the beginning of the line. The following is an example of the beginning of a real file:
@@ -102,7 +102,7 @@ Processing ~/recentrifuge/test/ctrl1.mck file:
 Generating ~/recentrifuge/test/ctrl1.out file... 1000 reads OK!
 ```
 
-#### An excel with all the samples
+#### An excel with all the samples (recommended step)
 In this case, `remock` will read the taxa and abundances from an excel file and also use a random score generated with a minimum hit length (MHL) of 35. The excel file has a first row with the labels of the samples. The first column is merely informative, and its label should be `RECENTRIFUGE MOCK`. The second column contains the different taxids, and its label is `TAXID`. The last row is discarded and could contain useful info for the validation, such as the accumulated absolute frequencies per sample. This required format is more evident with a real example:
 
 [[https://github.com/khyox/rcf-aux/blob/master/remock_excel.gif|alt=excel with remock data]]
