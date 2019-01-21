@@ -10,7 +10,7 @@ rcf -r my_CLARK_outputs_dir
 
 ## Details
 ### File format
-Recentrifuge currently supports **full-mode** output of CLARK, CLARK-l and CLARK-S, the spaced k-mers version of CLARK. As stated by the author, "_The full mode (i.e., `-m 0`) loads all discriminative k-mers in RAM and provides_
+Recentrifuge currently supports **full-mode** output of CLARK, CLARK-l, and CLARK-S, the spaced k-mers version of CLARK. As stated by the author, "_The full mode (i.e., `-m 0`) loads all discriminative k-mers in RAM and provides_
 _confidence score for all assignments. Thus, it offers high sensitivity._" 
 
 CLARK **full-mode** results are in CSV format with 8 columns, including various scoring indexes: hit counts, gamma, and confidence. Recentrifuge shows statistics about all these CLARK scores for every analyzed sample, for example:
