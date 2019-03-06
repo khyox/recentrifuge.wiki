@@ -149,10 +149,10 @@ Generating ~/recentrifuge/test/smpl4.out file... 100000 reads OK!
 Recentrifuge keeps the relative path of the samples, which is convenient in large repositories of metagenomic datasets. In this case, we will obtain the results relative to the test path, so we move to the testing directory and issue the following commands: 
 ```
 cd ~/recentrifuge/test
-~/recentrifuge/rcf -f . -o myTEST.rcf.html -c 3 -y 35 -m 5 -d
+~/recentrifuge/rcf -f . -o myTEST.rcf.html -c 3 -y 35 -d
 ```
 
-The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. The `-m` argument (`mintaxa`) is the minimum taxa to avoid collapsing one level to the parent one, and we will use the default value for this dataset size (5). Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
+The `-y` argument (`minscore`) is optional, but we choose it here to be the value of the `-r` argument of `remock`, i.e., the MHL of the randomly generated score. If such value is higher than the chosen MHL, Recentrifuge will filter the reads with less score. We could use the `-m` argument (`mintaxa`) to disregard the automatic setting and force a specific value for the minimum taxa to avoid collapsing one level to the parent one. Please, see the Recentrifuge paper for further details and examples of both `minscore` and `mintaxa`.
 
 ### Manual validation
 The execution of Recentrifuge with the above command generates an HTML file (`myTEST.rcf.html`), an excel file (`myTEST.rcf.xlsx`), and detailed console output. The automatic validation of the results is performed by `retest` but, in this case, the manual validation of the results is achieved, either:
