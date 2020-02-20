@@ -12,6 +12,8 @@ rcf -k my_Kraken_outputs_dir
 ### File format
 Recentrifuge supports Kraken version 1 and version 2 output for both single- and paired-end datasets. If you use the `-k` option to indicate a directory with the samples instead of individual samples, Recentrifuge will suppose that the Kraken samples are those files there ending with `.krk`. Please rename your samples ending with `.krk` if you plan to use the Recentrifuge autodetection of Kraken samples in a directory.
 
+When processing your samples with Kraken, please do not use the `--use-names` flag, as then it substitutes the taxid with the scientific name in the Kraken output files. The missing taxid would prevent them from being parsed by Recentrifuge.
+
 ### Scoring schemes
 There are different options to score the reads classified by Kraken. Recentrifuge supports the following specific scoring schemes for Kraken, which could be selected with the option _-s/--scoring_.:
 
