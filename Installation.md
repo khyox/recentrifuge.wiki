@@ -68,7 +68,7 @@ Recentrifuge generates CSV/TSV extra files or an Excel file with various sheets 
 ### Python version
 Python version under 3.6 is no supported as Recentrifuge uses new syntax features of Python 3.6, like syntax for variable annotations ([PEP 526](https://www.python.org/dev/peps/pep-0526/)) and formatted string literals ([PEP 498](https://www.python.org/dev/peps/pep-0498/)). The syntax for type annotations was introduced in Python 3.5 ([PEP 484](https://www.python.org/dev/peps/pep-0484/)) but it is with Python 3.6 when it has achieved maturity for variable annotations. Powerful tools for [static type analysis](https://en.wikipedia.org/wiki/Static_program_analysis) in Python have evolved along with these standards. The development of Recentrifuge includes checks with [pylint](https://www.pylint.org/) and [mypy](http://www.mypy-lang.org). A code whose aim is to perform a robust comparative metagenomic analysis is a very good candidate for robust coding.
 
-Python 3.8 is still unsupported: while you can have Recentrifuge running for Python 3.8.x, extensive testing is still pendent and, in addition, some functionality may be unavailable.
+Python 3.9 is still unsupported: while you can have Recentrifuge running for Python 3.9, extensive testing is still pendent and, in addition, some functionality may be unavailable.
 
 ### Support for LMAT plasmids classification
 One of the most interesting but still quite unknown features of the LMAT software is its ability to properly classify over 4000 plasmids. These plasmids are assigned a taxonomical id (`taxid`) beyond the NCBI system. Recentrifuge offers support for this extended classification but requires the LMAT provided file `plasmid.names.txt` located in the same directory as the NCBI nodes information files. This location is controlled by the flag `-n/--nodespath`.
@@ -86,28 +86,28 @@ If you already have it on your system, please update `pyenv`:
 
 Get the filtered list of available kernels:
 ```
-> pyenv install --list | grep " 3\.[67]"
+> pyenv install --list | grep " 3\.[678]"
 ```
 
-Install the desired Python version (for example, 3.7.6):
+Install the desired Python version (for example, 3.8.2):
 ```
-> pyenv install 3.7.6
+> pyenv install 3.8.2
 ```
 
-Check versions to be sure that Python 3.7.6 is now available:
+Check versions to be sure that Python 3.8.2 is now available:
 ```
 > pyenv versions
 ```
 
 Create and check the new virtual environment:
 ```
-> pyenv virtualenv 3.7.6 rcf_3.7.6
+> pyenv virtualenv 3.8.2 rcf_3.8.2
 > pyenv virtualenvs
 ```
 
 Activate the virtual environment and update `pip`:
 ```
-> pyenv activate rcf_3.7.6
+> pyenv activate rcf_3.8.2
 > pip install --upgrade pip
 ```
 
