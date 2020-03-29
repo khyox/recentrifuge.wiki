@@ -17,7 +17,7 @@
 
 ###  1. Basic requirements
 
-Python 3.6 (or 3.7) is required. If you need help with the installation and setup of Python 3.6 or higher, please consult [Python Setup and Usage](https://docs.python.org/3/using/index.html).
+Python 3.6 or higher is required. If you need help with the installation and setup of Python 3.6 or higher, please consult [Python Setup and Usage](https://docs.python.org/3/using/index.html).
  No modules beyond Python Standard Library ones are used by Recentrifuge with the exception of _biopython_ and, optionally:
 * _pandas_ for exporting results to CSV or TSV as extra files or for testing Recentrifuge.
 * _openpyxl_ package is also required, additionally, for _pandas_ to export results in Excel format.
@@ -31,14 +31,13 @@ Installing Recentrifuge inside a virtual environment is not mandatory but, in so
 ```
 $ pip install recentrifuge
 ```
-  To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need:
+  * **Option 2**: Clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
+    * In case you need help with _biopython_ installation, have a look at [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html).
+    * To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need the additional packages, which you can install easily with `pip`:
 ```
 $ pip install pandas openpyxl xlrd matplotlib
 ```
-
-  * **Option 2**: Clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-    * In case you need help with _biopython_ installation, have a look at [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html).
-    * Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
+Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
 
 ### 3. Getting the databases
 
