@@ -11,8 +11,17 @@ rcf -k my_Kraken_outputs_dir
 ## Details
 ### File format
 Recentrifuge supports Kraken version 1 and version 2 output for both single- and paired-end datasets. If you use the `-k` option to indicate a directory with the samples instead of individual samples, Recentrifuge will suppose that the Kraken samples are those files there ending with `.krk`. Please rename your samples ending with `.krk` if you plan to use the Recentrifuge autodetection of Kraken samples in a directory.
-
+ 
 When processing your samples with Kraken, please do not use the `--use-names` flag, as then it substitutes the taxid with the scientific name in the Kraken output files. The missing taxid would prevent them from being parsed by Recentrifuge.
+
+### Use of compressed files
+
+Recentrifuge supports gzip and bz2 compression for Kraken samples. For example, to process the Kraken output from samples _S1_ and _S2_ (_gzipped_), and _S3_ (_bzipped2_) the command would be:
+```
+rcf -k S1.gz -k S2.gz -k S3.bz2
+``` 
+Currently, the autodetection algorithm of Kraken samples does not support compressed files. In that case, please proceed as the preceding example or, alternatively, decompress the samples in the directory where you would like to use the autodetection feature (remember to use the extension `.krk` for the samples as discussed above).
+
 
 ### Scoring schemes
 There are different options to score the reads classified by Kraken. Recentrifuge supports the following specific scoring schemes for Kraken, which could be selected with the option _-s/--scoring_.:
