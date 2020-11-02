@@ -29,7 +29,7 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. Howev
 * For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
 * For instructions about how to run the sequence extractor, please see [[running Rextract|Running rextract]].
 * For details about testing the different parts of the package, please enter [[testing|Testing]].
-* For an experimental feature to work with infraspecific taxonomic ranks, please see the [[advanced flag --strain|Recentrifuge-command-line#advanced]].
+* For an experimental feature related to infraspecific taxonomic ranks, please see the [[advanced flag --strain|Recentrifuge-command-line#advanced]].
 * For other advanced issues related to Recentrifuge you may consult extra topics in [[Troubleshooting|Troubleshooting]].
 
 This wiki also contains a page with some tips and tricks about Centrifuge:
