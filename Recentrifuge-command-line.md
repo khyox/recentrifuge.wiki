@@ -1,12 +1,12 @@
 ## Command layout
 
-The layout of the Recentrifuge (`rcf`) command (ver. 0.28) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 1.2.1) is:
 ```
 usage: rcf [-h] [-V] [-n PATH] [--format GENERIC_FORMAT]
            (-f FILE | -g FILE | -l FILE | -r FILE | -k FILE) [-o FILE]
            [-e OUTPUT_TYPE] [-c CONTROLS_NUMBER] [-s SCORING] [-y NUMBER]
            [-m INT] [-x TAXID] [-i TAXID] [-a] [-z NUMBER] [-w INT]
-           [-u OPTION] [-t] [--nokollapse] [-d] [--sequential]
+           [-u OPTION] [-t] [--nokollapse] [-d] [--strain] [--sequential]
 ```
 ## Groups of options and flags
 
@@ -110,6 +110,9 @@ Advanced modes of running
   -d, --debug           increase output verbosity and perform additional
                         checks (default: False)
   --sequential          deactivate parallel processing (default: False)
+  --strain              set strain level instead of species as the resolution
+                        limit for the robust contamination removal algorithm;
+                        use with caution, this is an EXPERIMENTAL feature
 ```
 ### Other
 Other useful arguments
