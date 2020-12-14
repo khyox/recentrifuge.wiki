@@ -42,7 +42,7 @@ $ pip install recentrifuge
     ```
     * To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need some additional packages, which you can install easily with `pip`:
     ```
-    $ pip install biopython numpy openpyxl xlrd matplotlib pandas
+    $ pip install numpy openpyxl xlrd matplotlib pandas
     ```
 
 Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](https://pandas.pydata.org/pandas-docs/stable/getting_started/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
