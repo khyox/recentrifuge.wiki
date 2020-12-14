@@ -45,7 +45,7 @@ $ pip install recentrifuge
     $ pip install biopython numpy openpyxl xlrd matplotlib pandas
     ```
 
-Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
+Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](https://pandas.pydata.org/pandas-docs/stable/getting_started/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
 
 ### 3. Getting the databases
 
