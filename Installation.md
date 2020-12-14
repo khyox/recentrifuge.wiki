@@ -27,16 +27,24 @@ Installing Recentrifuge inside a virtual environment is not mandatory but, in so
 
 ### 2. Getting the code 
 
-  * **Option 1 (recommended)**: Get the Recentrifuge PyPI package. 
+  * **Option 1 (recommended)**: Get and install the Recentrifuge PyPI package. 
 ```
 $ pip install recentrifuge
 ```
-  * **Option 2**: Clone the Recentrifuge repository on GitHub. Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on this. You will need `git` installed on your system, in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-    * In case you need help with _biopython_ installation, have a look at [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html).
-    * To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need the additional packages, which you can install easily with `pip`:
-```
-$ pip install pandas openpyxl xlrd matplotlib
-```
+  * **Option 2**: Clone the Recentrifuge repository on GitHub and get the required (and recommended) dependencies.
+    * Please see [cloning a repository in GitHub](https://help.github.com/articles/cloning-a-repository/) for help on cloning the repo. You will need `git` installed on your system; in case it is not, please check [installing Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Typically:
+    ```
+    $ git clone https://github.com/khyox/recentrifuge.git
+    ```
+    * Install _biopython_. In case you need help with this installation, have a look at [biopython installation instructions](http://biopython.org/DIST/docs/install/Installation.html). For a typical `pip` installation:
+    ```
+    $ pip install biopython
+    ```
+    * To test Recentrifuge or to be able to export results to CSV, TSV, or Excel, you will also need some additional packages, which you can install easily with `pip`:
+    ```
+    $ pip install biopython numpy openpyxl xlrd matplotlib pandas
+    ```
+
 Should you need help installing _pandas_ or _openpyxl_, please check [pandas installation instructions](http://pandas.pydata.org/pandas-docs/stable/install.html) or [openpyxl installation instructions](https://openpyxl.readthedocs.io/en/stable/).
 
 ### 3. Getting the databases
