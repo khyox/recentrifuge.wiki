@@ -12,7 +12,7 @@ Sometimes you have a lot of samples and you just want to "recentrifuge" all of t
 
 ## Details
 ### File format
-Recentrifuge reads the direct output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50, the Recentrifuge console output is:
+Recentrifuge reads the direct raw output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50, the Recentrifuge console output is:
 ```
 Loading output file EnvSample_mhl35_k1_cf.out... OK!
   Seqs read: 2_828_017	[698.21 Mnt]
@@ -24,6 +24,8 @@ Loading output file EnvSample_mhl35_k1_cf.out... OK!
 Building from raw data... EnvSample_mhl35_k1_cf sample OK!
 Load elapsed time: 3.6 sec
 ```
+Please do not use additional options with Centrifuge (e.g., `--verbose`) that affect the output format, because they will add lines that Recentrifuge will not understand. In case you already have a Centrifuge output file generated with the `--verbose` flag, you may just remove the extra lines before the header of the output table and Recentrifuge/Rextract will be able to successfully parse it.
+
 ### Scoring schemes
 There are different options to score the reads classified by Centrifuge, which could be selected with the option _-s/--scoring_. Recentrifuge supports the following scoring schemes for Centrifuge:
 
