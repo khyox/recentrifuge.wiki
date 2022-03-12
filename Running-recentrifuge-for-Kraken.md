@@ -37,7 +37,7 @@ Recentrifuge also supports the following generic scoring schemes for Kraken, whi
 
 * **LENGTH**: The score of a read will be its length (or the combined length of mate pairs).
 * **LOGLENGTH**: Logarithm (base 10) of the length score.
-* **NORMA**: This score is the normalized score SHEL / LENGTH, so it takes into account both the assignment quality and the length of the read. Very useful when both the score assignments and lengths are variable among the reads.
+* **NORMA**: This score is the normalized score SHEL / LENGTH in percentage, so it takes into account both the assignment quality and the length of the read. Very useful when both the score assignments and lengths are variable among the reads.
 
 For these three scoring schemes, the `minscore` parameter works for the calculated SHEL score of the read. So, for example, a minscore of 35 (indicated with the `-y 35` option) will filter the same reads independently of the scoring scheme selected among these three.
 
