@@ -32,7 +32,7 @@ There are different options to score the reads classified by Centrifuge, which c
 * **SHEL** (_Single Hit Equivalent Length_): This is a score value roughly equivalent to the length in pair bases of a single hit to the database. It is calculated as the square root of the Centrifuge score, plus 15. This is currently the default scoring scheme for Centrifuge data in Recentrifuge.
 * **LENGTH**: The score of a read will be its length (or the combined length of mate pairs).
 * **LOGLENGTH**: Logarithm (base 10) of the length score.
-* **NORMA**: This score is the normalized score SHEL / LENGTH, so it takes into account both the assignment quality and the length of the read. 
+* **NORMA**: This score is the normalized score SHEL / LENGTH in percentage, so it takes into account both the assignment quality and the length of the read. 
 
 The last three scoring schemes are very useful when there are reads with a diverse order of magnitude in length, like in nanopore sequencing.
 
