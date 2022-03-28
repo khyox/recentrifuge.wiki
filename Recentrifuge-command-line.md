@@ -1,12 +1,13 @@
 ## Command layout
 
-The layout of the Recentrifuge (`rcf`) command (ver. 1.2.1) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 1.8.1) is:
 ```
 usage: rcf [-h] [-V] [-n PATH] [--format GENERIC_FORMAT]
            (-f FILE | -g FILE | -l FILE | -r FILE | -k FILE) [-o FILE]
-           [-e OUTPUT_TYPE] [-c CONTROLS_NUMBER] [-s SCORING] [-y NUMBER]
-           [-m INT] [-x TAXID] [-i TAXID] [-a] [-z NUMBER] [-w INT]
-           [-u OPTION] [-t] [--nokollapse] [-d] [--strain] [--sequential]
+           [-e OUTPUT_TYPE] [-p] [--nohtml] [-a | -c CONTROLS_NUMBER]
+           [-s SCORING] [-y NUMBER] [-m INT] [-x TAXID] [-i TAXID]
+           [-z NUMBER] [-w INT] [-u SUMMARY_BEHAVIOR] [-t]
+           [--nokollapse] [-d] [--strain] [--sequential]
 ```
 ## Groups of options and flags
 
@@ -17,7 +18,7 @@ Define Recentrifuge input files and formats
                         path for the nodes information files (nodes.dmp and
                         names.dmp from NCBI)
   --format GENERIC_FORMAT
-                        Format of the output files from a generic classifier
+                        format of the output files from a generic classifier
                         included with the option -g. It is a string like
                         "TYP:csv,TID:1,LEN:3,SCO:6,UNC:0" where valid file
                         TYPes are csv/tsv/ssv, and the rest of fields indicate
@@ -25,44 +26,50 @@ Define Recentrifuge input files and formats
                         TaxIDs assigned, the LENgth of the read, the SCOre
                         given to the assignment, and the taxid code used for
                         UNClassified reads
-  -f FILE, --file FILE  Centrifuge output files. If a single directory is
+  -f FILE, --file FILE  Centrifuge output files; if a single directory is
                         entered, every .out file inside will be taken as a
-                        different sample. Multiple -f is available to include
-                        several Centrifuge samples.
+                        different sample; multiple -f is available to include
+                        several Centrifuge samples
   -g FILE, --generic FILE
-                        Output file from a generic classifier. It requires the
-                        flag --format (see such option for details). Multiple
-                        -g is available to include several generic samples.
-  -l FILE, --lmat FILE  LMAT output dir or file prefix. If just "." is
+                        output file from a generic classifier; it requires the
+                        flag --format (see such option for details); multiple
+                        -g is available to include several generic samples
+  -l FILE, --lmat FILE  LMAT output dir or file prefix; if just "." is
                         entered, every subdirectory under the current
                         directory will be taken as a sample and scanned
-                        looking for LMAT output files. Multiple -l is
+                        looking for LMAT output files; multiple -l is
                         available to include several samples.
   -r FILE, --clark FILE
-                        CLARK full-mode output files. If a single directory is
+                        CLARK full-mode output files; if a single directory is
                         entered, every .csv file inside will be taken as a
-                        different sample. Multiple -r is available to include
+                        different sample; multiple -r is available to include
                         several CLARK, CLARK-l, and CLARK-S full-mode samples.
   -k FILE, --kraken FILE
-                        Kraken output files. If a single directory is entered,
+                        Kraken output files; if a single directory is entered,
                         every .krk file inside will be taken as a different
-                        sample. Multiple -k is available to include several
+                        sample; multiple -k is available to include several
                         Kraken (version 1 or 2) samples.
 ```
 ### Output
 Related to the Recentrifuge output files
 
 ```
-  -o FILE, --outhtml FILE
-                        HTML output file (if not given, the filename will be
-                        inferred from input files)
+  -o FILE, --outprefix FILE
+                        output prefix; if not given, it will be inferred from
+                        input files; an HTML filename is still accepted for
+                        backwards compatibility with legacy --outhtml option
   -e OUTPUT_TYPE, --extra OUTPUT_TYPE
                         type of extra output to be generated, and can be one
-                        of ['FULL', 'CMPLXCRUNCHER', 'CSV', 'TSV']
+                        of ['FULL', 'CSV', 'MULTICSV', 'TSV', 'DYNOMICS']
+  -p, --pickle          pickle (serialize) statistics and data results in
+                        pandas DataFrames (format affected by selection of
+                        --extra)
+  --nohtml              suppress saving the HTML output file
 ```
 ### Tuning
 Coarse tuning of algorithm parameters
 ```
+  -a, --avoidcross      avoid cross analysis
   -c CONTROLS_NUMBER, --controls CONTROLS_NUMBER
                         this number of first samples will be treated as
                         negative controls; default is no controls
@@ -84,7 +91,6 @@ Coarse tuning of algorithm parameters
                         NCBI taxid code to include a taxon and all underneath
                         (multiple -i is available to include several taxid);
                         by default, all the taxa are considered for inclusion
-  -a, --avoidcross      avoid cross analysis
 ```
 ### Fine tuning
 Fine tuning of algorithm parameters
@@ -97,10 +103,9 @@ Fine tuning of algorithm parameters
                         minimum taxa to avoid collapsing one level into the
                         parent (if not specified a value will be automatically
                         assigned)
-  -u OPTION, --summary OPTION
-                        select to "add" summary samples to other samples, or
-                        to "only" show summary samples or to "avoid" summaries
-                        at all
+  -u SUMMARY_BEHAVIOR, --summary SUMMARY_BEHAVIOR
+                        choice for summary behaviour, and can be one of
+                        ['ADD', 'ONLY', 'AVOID']
   -t, --takeoutroot     remove counts directly assigned to the "root" level
   --nokollapse          show the "cellular organisms" taxon
 ```
