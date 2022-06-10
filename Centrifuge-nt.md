@@ -2,7 +2,7 @@
 
 The Centrifuge **nt** database is the NCBI **nt** database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
 
-For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page. If you prefer to download a version of the database, please jump to the [[download section|Centrifuge-nt#download]].
+For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page.
 
 ## Fast-paced way
 
@@ -17,9 +17,9 @@ If this "automatic" build fails or if you need or want to take control of each s
 
 ## Step by step instructions
 
-You will need some high performance computing resources available to be able to generate the Centrifuge nt database. Typically, a _fat-node_ will do the job (I used a 32 cores machine with half a tebibyte memory and a fast scratch storage system). These are the step by step instructions:
+You will need some high performance computing resources available to be able to generate the Centrifuge nt database. Typically, a _fat-node_ will do the job. The last successful build required 128 cores, 2 tebibyte of memory, a fast scratch storage system, and more than a week. These are the step by step instructions:
 
-1. The first step is to download the NCBI **nt** database and unzip it (both operations will take some time as it has tens of GiB):
+1. The first step is to download the NCBI **nt** database and unzip it (both operations will take some time as it has hundreds of GiB):
 ```
 mkdir nt
 cd nt
@@ -60,7 +60,7 @@ nohup centrifuge-build --ftabchars=14 -p 32 --bmax 1342177280 --conversion-table
 ```
 And `tail -f nohup.out` to safely follow the progress.
 
-## Download
+## Download [OBSOLETE]
 
 As an alternative to generate your own database, you can download the last version of the **nt** database prepared by the Centrifuge team here: ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/
 
