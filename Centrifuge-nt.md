@@ -17,7 +17,7 @@ If this "automatic" build fails or if you need or want to take control of each s
 
 ## Step by step instructions
 
-You will need some high performance computing resources available to be able to generate the Centrifuge nt database. Typically, a _fat-node_ will do the job. The last successful build required 128 cores, 2 tebibyte of memory, a fast scratch storage system, and more than a week. These are the step by step instructions:
+You will need high performance computing (HPC) resources to be able to generate the Centrifuge nt database. Typically, a current _fat-node_ will do the job. The last successful build required 128 cores, 2 tebibyte of memory, a fast scratch storage system, and more than a week. These are the step by step instructions:
 
 1. The first step is to download the NCBI **nt** database and unzip it (both operations will take some time as it has hundreds of GiB):
 ```
