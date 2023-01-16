@@ -45,9 +45,12 @@ usage: rextraccnt [-h] [-d] [-l NUMBER] [-e NUMBER] [-n PATH] [-i TAXID]
 ### Selection of reads based on the taxonomy
 ```
   -i TAXID, --include TAXID
-                        NCBI taxid code to include a taxon and all underneath (multiple -i is available to include several taxid); by default all the taxa is considered for inclusion
+                        NCBI taxid code to include a taxon and all underneath
+                        (multiple -i is available to include several taxid);
+                        by default all the taxa is considered for inclusion
   -x TAXID, --exclude TAXID
-                        NCBI taxid code to exclude a taxon and all underneath (multiple -x is available to exclude several taxid)
+                        NCBI taxid code to exclude a taxon and all underneath
+                       (multiple -x is available to exclude several taxid)
 ```
 ### Input
 ```
