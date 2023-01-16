@@ -27,8 +27,9 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is
 
 ### Other useful scripts for related tasks with samples and databases
 
-* For instructions about how to extract reads from the samples attending to the Centrifuge output, please see [[running rextract|Using-rextract-to-extract-reads-from-the-samples]].
-* For instructions about how to extract entries from large metagenomic databases formatted as the NCBI BLAST nt in a FASTA file, please see [[using rextraccnt to extract entries from nt-like databases|Using-rextraccnt-to-extract-entries-from-nt-like-databases]].
+* To know how to extract specific reads from the samples attending to the classifier (Centrifuge) output, please see [[running rextract|Using-rextract-to-extract-reads-from-the-samples]].
+* For instructions about how to extract entries from large metagenomic databases formatted as the NCBI BLAST nt in a fasta file, please see [[using rextraccnt to extract entries from nt-like databases|Using-rextraccnt-to-extract-entries-from-nt-like-databases]].
+* To symmetrically split a fasta file into several files (e.g. for downstream parallel processing), please see [[using refasplit to simmetrically split fasta files|Using-refasplit-to-split-fasta-files]]
 
 ### Advanced topics
 * For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
