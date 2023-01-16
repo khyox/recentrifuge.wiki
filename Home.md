@@ -14,7 +14,7 @@ Recentrifuge's novel approach combines robust statistics, arithmetic of scored t
 
 ### Is Recentrifuge for me?
 
-Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is especially useful in the case of low microbial biomass metagenomic studies or when a more reliable detection of minority organisms is needed, like in clinical, environmental, and forensic analysis. Recentrifuge supports all the 48 taxonomic ranks of the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), including several infraspecific levels such as strain or isolate.
+Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is especially useful in the case of low microbial biomass metagenomic studies or when a more reliable detection of minority organisms is needed, like in clinical, environmental, and forensic analysis. Recentrifuge supports all the 48 taxonomic ranks of the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), including several infraspecific levels such as strain or isolate. The package contains additional software to work with classifier's output and with large metagenomic databases.
 
 ### Installation and running instructions
 * For installation of the software, please see the [[installation page|Installation]].
