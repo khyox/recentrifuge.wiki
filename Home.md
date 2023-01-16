@@ -25,9 +25,13 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is
   * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]].
   * if you use any other taxonomic classifier, please see [[running Recentrifuge for a generic classifier|Running-recentrifuge-for-a-generic-classifier]].
 
+### Other useful scripts for related tasks with samples and databases
+
+* For instructions about how to extract reads from the samples attending to the Centrifuge output, please see [[running rextract|Using-rextract-to-extract-reads-from-the-samples]].
+* For instructions about how to extract entries from large metagenomic databases formatted as the NCBI BLAST nt in a FASTA file, please see [[using rextraccnt to extract entries from nt-like databases|Using-rextraccnt-to-extract-entries-from-nt-like-databases]].
+
 ### Advanced topics
 * For a comprehensive guide to the Recentrifuge options and flags, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
-* For instructions about how to run the sequence extractor, please see [[running Rextract|Running rextract]].
 * For details about testing the different parts of the package, please visit [[testing and more|Testing-and-more]].
 * For an experimental feature related to infraspecific taxonomic ranks, please see the [[advanced flag --strain|Recentrifuge-command-line#advanced]].
 * For other advanced issues related to Recentrifuge you may consult extra topics in [[Troubleshooting|Troubleshooting]].
