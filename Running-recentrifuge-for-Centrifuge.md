@@ -10,6 +10,11 @@ Sometimes you have a lot of samples and you just want to "recentrifuge" all of t
 ~/recentrifuge/rcf -f my_outputs_dir
 ``` 
 
+***
+**IMPORTANT**: Running [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/) with the `-k 1` option is strongly recommended, as it will force the LCA (Lowest Common Ancestor) strategy for classification, ensuring just a single call per read at most, as it's the default behavior in other taxonomic classification softwares. If a different setting is used in Centrifuge, then Recentrifuge statistics will be based on calls instead of reads. 
+***
+
+
 ## Details
 ### File format
 Recentrifuge reads the direct raw output from Centrifuge and shows diverse descriptive statistics. For example, for a rare environmental sample "centrifuged" with minimum hit length (MHL) set to 35 and "recentrifuged" with MHL filtered to 50, the Recentrifuge console output is:
