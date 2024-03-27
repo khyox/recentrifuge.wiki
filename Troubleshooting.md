@@ -68,6 +68,7 @@ If you add the file `plasmid.names.txt` to the `taxdump` directory as detailed [
 
 For large and complex metagenomic/metatranscriptomic studies, the size of the HTML file can be excessive and a typical browser may be unable to manage it. In some cases, even the "extra" output may be very large for some downstream codes. There are different alternatives that you can use to reduce the size of `rcf` output:
 
+0. Before any other action, please update Recentrifuge to the last version or, at least, v1.14. That is essential because of recent changes to the code introduced to drastically reduce the size of the HTML output.
 1. The first thing to try is the `--summary` or `-u` argument in `rcf`, which allows one to control the behavior of the summarization in Recentrifuge. By using `--summary ONLY` or just `-u ONLY` the code only outputs the input samples and the summarized samples. This argument selection reduces a lot the size of both the HTML and the "extra" files by skipping all of the generated samples before the summarization step. The current options for the summary flag are:
     * ADD: to "add" summary samples to other samples (this is the default when no other option is selected),
     * ONLY: to show original and summary samples "only",
