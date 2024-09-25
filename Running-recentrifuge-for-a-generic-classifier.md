@@ -1,12 +1,14 @@
 ## Taxonomic classifiers with direct support
 
-Recentrifuge includes direct support for results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), [CLARK](http://clark.cs.ucr.edu/), and [Kraken](http://ccb.jhu.edu/software/kraken2/index.shtml). If you have data from these classifiers, please proceed, respectively to:
+Recentrifuge includes native support for results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), [CLARK](http://clark.cs.ucr.edu/), and [Kraken](http://ccb.jhu.edu/software/kraken2/index.shtml). If you have data from these classifiers, please proceed, respectively to:
  * [[Centrifuge results|Running-recentrifuge-for-Centrifuge]],
  * [[LMAT results|Running-recentrifuge-for-LMAT]],
  * [[CLARK, CLARK-l, or CLARK-S results|Running-recentrifuge-for-CLARK]],
  * [[Kraken1 or Kraken2 results|Running-recentrifuge-for-Kraken]].
 
-In any other case, proceed to the next section.
+In case you have results from any other classifier, proceed to the next section.
+
+In case you would like to compare output from different classifiers in the same Recentrifuge run (including or not the ones with native support listed above), you may convert the output from all of them to the same format, and then use the generic parser as described in the next section to process them all.
 
 ## Requisites for generic support
 
@@ -23,7 +25,21 @@ Recentrifuge can parse files with comma-separated values (CSV), tab-separated va
 * Any confidence level for the assignment.
 * The length of the read.
 
-### Details
+When using the generic parser, both the filenames and the expected format should be provided to Recentrifuge main script command line.
+
+### Details about the files
+
+To indicate the generic files to parse, you use the `-g` option, as many times as generic samples you have. If you use the `-g` option to indicate a directory with the samples (instead of individual samples), Recentrifuge will suppose that all the files in the directory are generic samples to process in parallel. Please plan accordingly by removing any other non-sample file; while Recentrifuge will probably reject many files that are not samples, it's not a good idea to rely on that mechanism as it can eventually fail and will consume additional computational resources.
+
+#### Use of compressed files
+
+Recentrifuge supports gzip and bz2 compression for generic samples. For example, to process generic output from samples _S1_ and _S2_ (_gzipped_), and _S3_ (_bzipped2_) the command would be:
+```
+rcf -g S1.gz -g S2.gz -g S3.bz2
+``` 
+The automatic processing of all the files in a directory also supports compressed files.
+
+### Details about the format
 
 The format of the data files is passed to Recentrifuge using the `--format` command-line option followed by a string, such as in `--format "TYP:TSV, TID:2, LEN:4, SCO:5, UNC:0"`. The string is composed for the next comma-separated fields with 3 letters indicating the name of the field and the value of the field separated by a colon. The fields are:
 * The TYPe of file (TYP), and the accepted values are CSV, TSV or SSV.
@@ -81,6 +97,12 @@ Suppose you have installed Recentrifuge with `pip` and have used `retaxdump` to 
 ```
 rcf --format "TYP:TSV,TID:2,LEN:4,SCO:5,UNC:0" -g S1.any -g S2.any -g S3.any
 ``` 
+
+Alternatively, you may have placed these samples (or create symbolic links) in the directory `./my_generic_samples` and just run:
+```
+rcf --format "TYP:TSV,TID:2,LEN:4,SCO:5,UNC:0" -g ./my_generic_samples
+``` 
+
 
 ## Running details
 
