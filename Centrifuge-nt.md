@@ -1,8 +1,14 @@
 ## Overview
 
-The Centrifuge **nt** database is the NCBI **nt** database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. 
+The Centrifuge **nt** database is the NCBI BLAST **nt** database pre-processed so that it can be used by Centrifuge allowing rapid and sensitive classification within a huge range of organisms. It contains on the order of magnitude of the trillion of nucleotides, thus requiring vast supercomputing resources to generate it and, in some cases, to use it.
 
 For further details about the NCBI **nt** database, please consult the [[NCBI nt database section|Centrifuge-nt#ncbi-nt-database]] in this page.
+
+## Download it!
+
+As an alternative to generate your own database, you can download the last version of the **nt** database that we have prepared at LLNL (Lawrence Livermore National Laboratory) following the instructions here: https://benlangmead.github.io/aws-indexes/centrifuge. This database was prepared using a novel pipeline incorporating different quality control measures, including reference decontamination and filtering. 
+
+For further details or versions, please see the manuscript [Addressing the dynamic nature of reference data: a new nt database for robust metagenomic classification](https://www.biorxiv.org/content/10.1101/2024.06.12.598617).
 
 ## Fast-paced way
 
@@ -13,11 +19,11 @@ make THREADS=16 nt
 ```
 or whatever number of threads you can dedicate to the build of the nt database. As it will take some time, the larger this number, the better (of course, with the scalability limit of the computer architecture where you are running the code). In addition to Centrifuge, you will need `dustmasker` in your path, a program that identifies and masks out low complexity parts. It is part of the NCBI BLAST command line applications. In case you don't want to do this masking, you can pass `DONT_DUSTMASK=1` to `make`.
 
-If this "automatic" build fails or if you need or want to take control of each stage, in the rest of this page you will find the instructions to generate your own updated version of such database step by step. 
+If this "automatic" build fails or if you need or want to take control of each stage, in the rest of this page you will find the instructions to generate your own updated version of such database step by step, which requires significative supercomputing resources.
 
 ## Step by step instructions
 
-You will need high performance computing (HPC) resources to be able to generate the Centrifuge nt database. Typically, a current _fat-node_ will do the job. The last successful build required 128 cores, 2 tebibyte of memory, a fast scratch storage system, and more than a week. These are the step by step instructions:
+You will need high performance computing (HPC) resources to be able to generate the Centrifuge nt database. Typically, a current _fat-node_ will do the job. The last successful build required 128 cores, 2 tebibyte of memory, a fast scratch storage system, and several weeks. These are the simplified step-by-step instructions:
 
 1. The first step is to download the NCBI **nt** database and unzip it (both operations will take some time as it has hundreds of GiB):
 ```
@@ -60,24 +66,6 @@ nohup centrifuge-build --ftabchars=14 -p 32 --bmax 1342177280 --conversion-table
 ```
 And `tail -f nohup.out` to safely follow the progress.
 
-## Download [OBSOLETE]
-
-As an alternative to generate your own database, you can download the last version of the **nt** database prepared by the Centrifuge team here: ftp://ftp.ccb.jhu.edu/pub/infphilo/centrifuge/data/
-
-If you need a previous version, this is one I generated with the procedure described above:
-* Version: NCBI **nt** database downloaded in August 2017.
-* 7z ultra-compressed file (58.2 Gb): [DOWNLOAD nt.cf.7z FILE](http://som1.ific.uv.es/nt/nt.cf.7z)
-* Contents: The files uncompressed are `nt.1.cf`, `nt.2.cf` and `nt.3.cf`, with a total size of about 90 GiB.
-* The md5 file: [DOWNLOAD nt.cf.7z.md5 FILE](http://som1.ific.uv.es/nt/nt.cf.7z.md5)
-
-After downloading both files, you could check the MD5 checksum with the command: 
-```
-md5sum -c nt.cf.7z.md5
-```
-You can extract the contents just with:
-```
-7z e nt.cf.7z
-```
 ## Details
 ### NCBI nt Database
 
