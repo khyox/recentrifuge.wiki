@@ -1,6 +1,6 @@
 ## Command layout
 
-The layout of the Recentrifuge (`rcf`) command (ver. 1.14.0) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 1.15.0) is:
 ```
 usage: rcf [-h] [-V] [-n PATH] [--format GENERIC_FORMAT]
            (-f FILE | -g FILE | -l FILE | -r FILE | -k FILE) [-o FILE]
@@ -32,8 +32,10 @@ Define Recentrifuge input files and formats
                         several Centrifuge samples
   -g FILE, --generic FILE
                         output file from a generic classifier; it requires the
-                        flag --format (see such option for details); multiple
-                        -g is available to include several generic samples
+                        flag --format (see such option for details); if a single
+                        directory is entered, every file inside will be taken as a
+                        different sample; multiple -g is available to include 
+                        several generic samples by filename
   -l FILE, --lmat FILE  LMAT output dir or file prefix; if just "." is
                         entered, every subdirectory under the current
                         directory will be taken as a sample and scanned
