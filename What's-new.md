@@ -1,5 +1,8 @@
 # Release notes
 
+### v1.15.1
+* Update after NCBI Taxonomy change and upgrade to 2025
+
 ## v1.15.0
 * **Improve generic parser**:
   * New automatic full directory option to process all the present files in the directory
