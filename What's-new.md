@@ -1,5 +1,8 @@
 # Release notes
 
+## v1.16.0
+* Update after **important NCBI Taxonomy changes**: new rank `realm` and reintroduction of `domain`
+
 ### v1.15.1
 * Update after NCBI Taxonomy change and upgrade to 2025
 
