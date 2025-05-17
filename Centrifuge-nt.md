@@ -6,11 +6,13 @@ For further details about the NCBI **nt** database, please consult the [[NCBI nt
 
 ## Download it!
 
-As an alternative to generate your own database, you can download the last version of the **nt** database that we have prepared at LLNL (Lawrence Livermore National Laboratory) following the instructions here: https://benlangmead.github.io/aws-indexes/centrifuge. This database was prepared using a novel pipeline incorporating different quality control measures, including reference decontamination and filtering. 
+As an alternative to generate your own database, you can download the last version of the **nt** database that we have prepared at LLNL (Lawrence Livermore National Laboratory) following the instructions here: https://benlangmead.github.io/aws-indexes/centrifuge. 
 
-For further details or versions, please see the manuscript [Addressing the dynamic nature of reference data: a new nt database for robust metagenomic classification](https://www.biorxiv.org/content/10.1101/2024.06.12.598617).
+This database was prepared using a novel pipeline incorporating different quality control measures, including reference decontamination and filtering. For further details, please see the manuscript [Addressing the dynamic nature of reference data: a new nucleotide database for robust metagenomic classification](https://journals.asm.org/doi/10.1128/msystems.01239-24), mSystems, 2025.
 
 ## Fast-paced way
+
+We recommend to read the manuscript [Addressing the dynamic nature of reference data: a new nucleotide database for robust metagenomic classification](https://journals.asm.org/doi/10.1128/msystems.01239-24), _mSystems_, 2025, before any attempt to build the database. Here we include a simplified procedure. For the complete pipeline, please see the _mSystems_ paper.
 
 The most straightforward way of generating an updated version of the **nt** database is using the Makefile provided with Centrifuge:
 ```
