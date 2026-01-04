@@ -1,13 +1,13 @@
 ## Command layout
 
-The layout of the Recentrifuge (`rcf`) command (ver. 1.15.0) is:
+The layout of the Recentrifuge (`rcf`) command (ver. 2.0.0) is:
 ```
 usage: rcf [-h] [-V] [-n PATH] [--format GENERIC_FORMAT]
            (-f FILE | -g FILE | -l FILE | -r FILE | -k FILE) [-o FILE]
            [-e OUTPUT_TYPE] [-p] [--nohtml] [-a | -c CONTROLS_NUMBER]
            [-s SCORING] [-y NUMBER] [-m INT] [-x TAXID] [-i TAXID]
            [-z NUMBER] [-w INT] [-u SUMMARY_BEHAVIOR] [-t]
-           [--nokollapse] [-d] [--strain] [--sequential]
+           [--nokollapse] [-d] [--no-strain] [--sequential] [-T NUMBER]
 ```
 ## Groups of options and flags
 
@@ -26,7 +26,7 @@ Define Recentrifuge input files and formats
                         TaxIDs assigned, the LENgth of the read, the SCOre
                         given to the assignment, and the taxid code used for
                         UNClassified reads
-  -f FILE, --file FILE  Centrifuge output files; if a single directory is
+  -f FILE, --file FILE  Centrifuge(r) output files; if a single directory is
                         entered, every .out file inside will be taken as a
                         different sample; multiple -f is available to include
                         several Centrifuge samples
@@ -117,9 +117,13 @@ Advanced modes of running
   -d, --debug           increase output verbosity and perform additional
                         checks (default: False)
   --sequential          deactivate parallel processing (default: False)
-  --strain              set strain level instead of species as the resolution
-                        limit for the robust contamination removal algorithm;
-                        use with caution, this is an EXPERIMENTAL feature
+  --no-strain           disable strain level as the resolution limit for
+                        the robust contamination removal algorithm; 
+                        by default, strain level is now enabled
+  -T, --threads NUMBER  number of threads to use for parallel processing;
+                        0 (default) means legacy mode using min(cpu_count,
+                        samples)
+
 ```
 ### Other
 Other useful arguments
