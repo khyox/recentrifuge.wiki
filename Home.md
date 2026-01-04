@@ -3,6 +3,8 @@
 
 ***
 
+> **Recentrifuge v2.0.0 has been released (Jan 2026), please see the [[V2 migration guide|v2-migration-guide]] and [[What's new|What's-new]] for details**
+***
 
 ### What?
 
@@ -32,6 +34,7 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is
 * To symmetrically split a fasta file into several files (e.g. for downstream parallel processing), please see [[using refasplit to simmetrically split fasta files|Using-refasplit-to-split-fasta-files]]
 
 ### Advanced topics
+* **Migration guide**: if you are migrating from a version below v2.0.0 please take a look at [[V2 migration guide|v2-migration-guide]].
 * **Release notes**: you can read about recent improvements and additions to Recentrifuge in [[What's new|What's-new]].
 * For examples on how to use Recentrifuge **programmatically** in your Python code or notebooks, see the [Recentrifuge Colab notebook](https://colab.research.google.com/drive/1iEKi8If1Ak7p5TcKL76FqQvrd5-xCNWf?usp=sharing).
 * For a comprehensive guide to the Recentrifuge **options and flags**, please check the [[Recentrifuge command line|Recentrifuge-command-line]].
