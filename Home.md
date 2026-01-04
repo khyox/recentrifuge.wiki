@@ -8,7 +8,7 @@
 
 ### What?
 
-With Recentrifuge, researchers can analyze results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), [CLARK](http://clark.cs.ucr.edu/), [Kraken](http://ccb.jhu.edu/software/kraken2/index.shtml), and other taxonomic classifiers using interactive charts with emphasis on the confidence level of the classifications. In addition to contamination-subtracted samples, Recentrifuge provides shared and exclusive taxa per sample, thus enabling robust contamination removal and comparative analysis in metagenomics.
+With Recentrifuge, researchers can analyze results from [Centrifuge](http://www.ccb.jhu.edu/software/centrifuge/), [Centrifuger](https://github.com/mourisl/centrifuger), [Kraken](http://ccb.jhu.edu/software/kraken2/index.shtml), [LMAT](https://computation.llnl.gov/projects/livermore-metagenomics-analysis-toolkit), [CLARK](http://clark.cs.ucr.edu/), and other taxonomic classifiers using interactive charts with emphasis on the confidence level of the classifications. In addition to contamination-subtracted samples, Recentrifuge provides shared and exclusive taxa per sample, thus enabling robust contamination removal and comparative analysis in metagenomics.
 
 ### How?
 
@@ -21,7 +21,7 @@ Researchers use Recentrifuge to analyze very diverse metagenomic datasets. It is
 ### Installation and running instructions
 * For installation of the software, please see the [[installation page|Installation]].
 * For instructions about how to run the main Recentrifuge script:
-  * if you have results from Centrifuge, please see [[running Recentrifuge for Centrifuge|Running-recentrifuge-for-Centrifuge]],
+  * if you have results from Centrifuge(r), please see [[running Recentrifuge for Centrifuge|Running-recentrifuge-for-Centrifuge]],
   * in case you have LMAT outputs, your choice is [[running Recentrifuge for LMAT|Running-recentrifuge-for-LMAT]],
   * if you have CLARK(S) results, please enter [[running Recentrifuge for CLARK|Running-recentrifuge-for-CLARK]],
   * in case you have data from Kraken, please check [[running Recentrifuge for Kraken|Running-recentrifuge-for-Kraken]].
