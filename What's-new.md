@@ -4,7 +4,7 @@
 
 ### Major features
 
-#### Html file size optimization
+#### HTML file size optimization
 - **Sparse/Delimited data format**: Implemented a new optimized XML format (Version 2) that uses comma-delimited values and sparse representation to significantly reduce HTML file sizes
 - **Automatic format selection**: Added intelligent algorithm that automatically chooses between sparse or delimited format based on data sparsity for optimal compression
 - **Backward compatibility**: Maintained compatibility as previous XML format (Version 1) is still available
