@@ -1,6 +1,16 @@
 # Release notes
 
-## v2.0.0 - 2026-01-04
+## v2.1 - 2026-02-09
+
+### Major features
+
+#### Improvements in `rextract`
+- **FASTA I/O support**: Added high-performance support for FASTA files in `rextract` using a custom quick parser to avoid I/O bottlenecks.
+- **Unified sequence handling**: Refactored `rextract` to handle both FASTQ and FASTA formats seamlessly.
+- **New command-line option**: Added `-a` / `--fasta` flag to `rextract` for processing FASTA datasets.
+- **Enhanced score filtering**: Added `-z` / `--maxscore` option to allow extracting sequences with classifier scores below a certain threshold, or within a range when used together with `minscore`.
+
+## v2.0 - 2026-01-04
 
 ### Major features
 
